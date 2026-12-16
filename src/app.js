@@ -241,7 +241,7 @@ function home() {
     ${Object.entries(DUREES).map(([k, v]) => `<button class="btn seg-b ${settings.duree === k ? "on" : ""}" data-act="duree" data-arg="${k}"><span>${v.label}</span><span class="small">${v.hint}</span></button>`).join("")}
   </div></div>
   <button class="btn ${saved ? "" : "dark "}big" data-act="start">${saved ? "Nouvelle partie" : "Lancer la partie"}</button>
-  <button class="btn" data-act="imp">Autre jeu : L’Imposteur</button>
+  <div class="grid2 small-btns"><button class="btn" data-act="solo">Jouer en solo</button><button class="btn" data-act="imp">L’Imposteur</button></div>
   <div class="row center g10"><button class="link" data-act="palmares">Palmarès</button><button class="link" data-act="rules">Les règles</button></div>`);
 }
 const readNames = () => readList("name", settings.names);
@@ -276,6 +276,7 @@ actions.rules = () => {
     <p><b>Jokers :</b> chaque joueur a un 50/50 et un « Passer » par partie.</p>
     <p><b>Les événements</b> tombent au hasard : Vol, Duel, Bouclier, Tour de table.</p>
     <p><b>Fin :</b> dès que quelqu’un touche le fond. Le plus haut gagne.</p>
+    <p><b>Mort subite :</b> si tout le monde est à 1 cran du fond, même question pour tous. Qui se trompe tombe.</p>
     <p><b>Partie interrompue ?</b> Elle est gardée : rouvre le jeu et touche « Reprendre la partie ».</p>
   </div>
   <div class="card col10"><span class="small">${vus} questions déjà vues sur ${total}. Elles ne reviennent pas avant d’avoir fait le tour.</span>
@@ -297,6 +298,12 @@ const jokerLine = (p) => { const j = [p.j5050 && "50/50", p.jpass && "Passer"].f
 function passScreen() {
   store.set("game", G);
   const p = P();
+  if (G.solo) return render(`<span class="label">Survie en solo</span><h1 class="title">${esc(p.name)}</h1>
+  <p class="lead">${p.st.ok} bonne${p.st.ok > 1 ? "s" : ""} réponse${p.st.ok > 1 ? "s" : ""} · QI ${qi(p.lvl)} · ${LEVELS[p.lvl]}</p>
+  <div class="row g10 wrap"><span class="pill">${jokerLine(p)}</span>${(store.get("solo", {})[keyOf(p.name)] || {}).best ? `<span class="pill">Record : ${store.get("solo", {})[keyOf(p.name)].best}</span>` : ""}</div>
+  ${ladder(0)}<div class="grow"></div>
+  <button class="btn dark big" data-act="go">Question suivante</button>
+  <button class="link" data-act="quit">Arrêter</button>`);
   render(`<span class="label">${G.mode === "equipes" ? "Au tour de l’équipe" : "Passe le téléphone à"}</span><h1 class="title">${esc(p.name)}</h1>
   <p class="lead">QI ${qi(p.lvl)} · ${LEVELS[p.lvl]}</p>
   <div class="row g10 wrap">${p.shield ? `<span class="pill">Bouclier actif</span>` : ""}<span class="pill">${jokerLine(p)}</span></div>
@@ -309,7 +316,7 @@ actions.quit = () => render(`<h1 class="title">Arrêter la partie ?</h1><p class
 actions.quitok = () => { store.set("game", null); home(); };
 actions.back = () => passScreen();
 actions.go = () => {
-  if (G.turns >= G.players.length && Math.random() < 0.3) return eventScreen(rand(["vol", "duel", "bouclier", "tour", "vol", "duel"]));
+  if (!G.solo && G.turns >= G.players.length && Math.random() < 0.3) return eventScreen(rand(["vol", "duel", "bouclier", "tour", "vol", "duel"]));
   themeScreen({});
 };
 
@@ -376,7 +383,8 @@ function resultScreen(title, q, lines, extra = "") {
 }
 actions.next = () => {
   const down = G.players.find((p) => p.lvl <= 0);
-  if (down) return fall(down, () => gameOver(down));
+  if (down) return fall(down, () => (G.solo ? (store.set("game", null), soloOver(down)) : gameOver(down)));
+  if (!G.solo && G.players.length > 1 && G.players.every((p) => p.lvl === 1)) return suddenDeath();
   G.cur = (G.cur + 1) % G.players.length; G.turns++;
   passScreen();
 };
@@ -486,6 +494,53 @@ function gameOver(loser) {
   <div class="grow"></div>
   <button class="btn big" data-act="start">Revanche</button>
   <div class="row center g10"><button class="link light" data-act="palmares">Palmarès</button><button class="link light" data-act="home">Accueil</button></div>`, INK);
+}
+
+// ───────── Solo ─────────
+actions.solo = () => {
+  readNames(); saveSettings();
+  const names = settings.names.filter(Boolean), recs = store.get("solo", {});
+  render(`<div class="row between"><span class="label">Mode solo</span><button class="btn slim" data-act="home">Retour</button></div>
+  <div class="col6"><h1 class="title">Survie en solo</h1><p class="lead">Pas d’événements : tu enchaînes les questions jusqu’à tomber. Ton score, c’est ton nombre de bonnes réponses.</p></div>
+  <span class="label">Qui joue ?</span>
+  <div class="col12">${names.map((n, i) => { const r = recs[keyOf(n)]; return `<button class="btn mise" data-act="solostart" data-arg="${i}"><span class="b">${esc(n)}</span><span class="small">${r ? `Record : ${r.best} bonnes réponses` : "Pas encore de record"}</span></button>`; }).join("")}</div>
+  <p class="small">Durée et thèmes : ceux choisis à l’accueil.</p>`);
+};
+actions.solostart = (i) => {
+  const name = settings.names.filter(Boolean)[+i], start = DUREES[settings.duree].start;
+  G = { solo: true, mode: "solo", themes: settings.themes.slice(), players: [{ name, lvl: start, shown: start, shield: false, j5050: 1, jpass: 1, st: { th: {}, streak: 0, best: 0, hard: 0, easy: 0, turns: 0, ok: 0, n: 0 } }], cur: 0, turns: 0 };
+  passScreen();
+};
+function soloOver(p) {
+  const recs = store.get("solo", {}), k = keyOf(p.name), old = recs[k] ? recs[k].best : 0, score = p.st.ok, isRec = score > old;
+  if (isRec) { recs[k] = { name: p.name, best: score }; store.set("solo", recs); }
+  render(`<span class="label light">Fin de la survie</span><h1 class="title light">${score} bonne${score > 1 ? "s" : ""} réponse${score > 1 ? "s" : ""}</h1>
+  <p class="lead light">${isRec ? (old ? `Nouveau record ! L’ancien était de ${old}.` : "Premier record posé.") : `Record à battre : ${old}.`}</p>
+  <div class="card col6"><span class="pill tag">${titleFor(p, isRec)}</span><span class="small">${score}/${p.st.n} bonnes réponses · meilleure série : ${p.st.best}</span>${themesOf(p)}</div>
+  <div class="grow"></div><button class="btn big" data-act="solo">Rejouer</button><button class="link light" data-act="home">Accueil</button>`, INK);
+}
+
+// ───────── Mort subite ─────────
+function suddenDeath() {
+  const q = pick(rand(G.themes || Object.keys(THEMES)), 2, ["qcm", "vf"]), order = G.players.map((_, i) => (G.cur + i) % G.players.length), res = {};
+  haptic(2);
+  render(`<span class="label">Tout le monde est à 1 cran du fond</span><h1 class="title xl pop">Mort subite</h1>
+  <p class="lead">Même question pour tous, en secret. Qui se trompe tombe dans le Trou noir. Le bouclier ne protège plus.</p>
+  <div class="grow"></div><button class="btn dark big" data-act="sdgo">C’est parti</button>`, CREAM);
+  const step = (k) => {
+    const p = G.players[order[k]];
+    render(`<span class="label">Mort subite · en secret</span><h1 class="title">${esc(p.name)}</h1><p class="lead">Les autres, on ne regarde pas.</p><div class="grow"></div><button class="btn dark big" data-act="sdask">Je suis prêt·e</button>`, CREAM);
+    actions.sdask = () => ask(q, { who: p.name, badge: "Mort subite", silent: true }, (ok) => { res[order[k]] = ok; record(p, q.t, ok, null); if (k + 1 < order.length) step(k + 1); else reveal(); });
+  };
+  const reveal = () => {
+    const wrong = order.filter((i) => !res[i]), lines = [];
+    if (wrong.length === 0) lines.push("Tout le monde a trouvé. On remet ça !");
+    else if (wrong.length === order.length) lines.push("Tout le monde s’est trompé. Personne ne tombe, on remet ça !");
+    else wrong.forEach((i) => { G.players[i].lvl = 0; lines.push(`${esc(G.players[i].name)} s’est trompé·e et bascule dans le vide.`); });
+    order.filter((i) => res[i]).forEach((i) => { if (wrong.length && wrong.length < order.length) lines.push(`${esc(G.players[i].name)} a trouvé.`); });
+    resultScreen("Mort subite", q, lines);
+  };
+  actions.sdgo = () => step(0);
 }
 
 // ───────── L’Imposteur ─────────

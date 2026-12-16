@@ -7,6 +7,6 @@ Jouer : https://martincalvez.github.io/trou-noir/
 
 Sur iPhone : ouvrir le lien dans Safari, Partager → « Sur l'écran d'accueil », l'ouvrir une fois avec internet. Ensuite il marche en mode avion.
 
-Aussi dans l'app : mode équipes, thèmes au choix, reprise de partie, palmarès, et un 2ᵉ jeu, L'Imposteur.
+Aussi dans l'app : mode solo, mort subite, mode équipes, thèmes au choix, reprise de partie, palmarès, et un 2ᵉ jeu, L'Imposteur.
 
 Le code source est dans `src/` (questions dans `src/questions.js`).
