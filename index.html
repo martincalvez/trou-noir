@@ -95,6 +95,15 @@ button { font: inherit; }
 @keyframes hole { 0% { transform: scale(0); } 35% { transform: scale(3); } 100% { transform: scale(60); } }
 .victim { position: relative; background: #fff; border: 2.5px solid #161616; border-radius: 999px; padding: 8px 18px; font-weight: 800; font-size: 28px; animation: victim 1.25s cubic-bezier(.55,0,.75,.1) .25s forwards; }
 @keyframes victim { to { transform: rotate(720deg) scale(0); opacity: 0; } }
+.seg.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.seg.two .seg-b { min-height: 52px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-size: 15px; font-weight: 700; color: var(--ink); background: #fff; border: 2.5px solid var(--ink); border-radius: 999px; padding: 10px 14px; min-height: 44px; cursor: pointer; opacity: .55; text-decoration: line-through; }
+.chip.on { background: var(--c); opacity: 1; text-decoration: none; box-shadow: 0 3px 0 var(--ink); }
+.btn .sub { display: block; width: 100%; font-weight: 500; opacity: .8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.btn.big:has(.sub) { flex-direction: column; }
+.secret { align-items: center; text-align: center; padding: 28px 16px; }
+.word { font-size: 40px; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; overflow-wrap: anywhere; }
 .shake { animation: shake .4s; }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-10px); } 40% { transform: translateX(9px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
 @media (prefers-reduced-motion: reduce) { .shake, .enter > *, .pop, .btn.ok { animation: none !important; } .btn, body, .bar > i.lv { transition: none; } }
@@ -681,7 +690,7 @@ function ask(q, opts, done) {
       p.j5050 = 0; btn.remove();
       shuffle([...document.querySelectorAll(".ans")].filter((b) => choices[+b.dataset.arg] !== good)).slice(0, 2).forEach((b) => { b.disabled = true; b.classList.add("gone"); });
     };
-    startTimer(TIME[q.type], () => finish(false, null));
+    startTimer(TIME[q.type] + bonus(), () => finish(false, null));
   } else if (q.type === "est") {
     render(`${head}<form class="col12" data-form="est" autocomplete="off"><label class="small b" for="num">Ta réponse${q.u ? " (" + esc(q.u) + ")" : ""}</label>
       <input id="num" class="num" inputmode="decimal" enterkeyhint="done" placeholder="?">
@@ -690,7 +699,7 @@ function ask(q, opts, done) {
     setTimeout(() => input.focus(), 50);
     const read = () => { const n = parseFloat(input.value.replace(/\s/g, "").replace(",", ".")); return isNaN(n) ? null : n; };
     document.querySelector("[data-form=est]").onsubmit = (e) => { e.preventDefault(); const v = read(); if (v === null) { input.focus(); return; } input.blur(); finish(Math.abs(v - q.v) <= q.tol, v); };
-    startTimer(TIME.est, () => { input.blur(); const v = read(); finish(v !== null && Math.abs(v - q.v) <= q.tol, v); });
+    startTimer(TIME.est + bonus(), () => { input.blur(); const v = read(); finish(v !== null && Math.abs(v - q.v) <= q.tol, v); });
   } else {
     const items = shuffle(q.items.map((it, i) => ({ label: it[0], idx: i })));
     let order = [];
@@ -703,7 +712,7 @@ function ask(q, opts, done) {
     actions.fr = (k) => { k = +k; const i = order.indexOf(k); if (i >= 0) order.splice(i, 1); else order.push(k); draw(); };
     actions.frok = () => finish(order.every((k, i) => items[k].idx === i), order.map((k) => items[k].label));
     draw();
-    startTimer(TIME.frise, () => finish(order.length === items.length && order.every((k, i) => items[k].idx === i), null));
+    startTimer(TIME.frise + bonus(), () => finish(order.length === items.length && order.every((k, i) => items[k].idx === i), null));
   }
 }
 
@@ -735,32 +744,60 @@ actions.palresetok = () => { store.set("palmares", {}); actions.palmares(); };
 
 // ───────── Accueil ─────────
 let G = null;
-const settings = store.get("settings", { names: ["Lola", "Martin"], duree: "courte" });
+const settings = Object.assign({ names: ["Lola", "Martin"], duree: "courte", themes: Object.keys(THEMES), mode: "solo", impNames: null, impHint: true }, store.get("settings", {}));
+settings.themes = settings.themes.filter((t) => THEMES[t]);
+if (settings.themes.length < 2) settings.themes = Object.keys(THEMES);
+const saveSettings = () => store.set("settings", settings);
+const bonus = () => (G && G.mode === "equipes" ? 10 : 0);
+
+function namesEditor(list, key, teams) {
+  return `${list.map((n, i) => `<div class="row g10"><input class="txt" data-${key}="${i}" value="${esc(n)}" maxlength="${teams ? 22 : 14}" placeholder="${teams ? `Équipe ${i + 1}` : `Joueur ${i + 1}`}" aria-label="${teams ? "Nom de l’équipe" : "Nom du joueur"} ${i + 1}">${list.length > 2 ? `<button class="btn sq" data-act="rm" data-arg="${key}:${i}" aria-label="Retirer">×</button>` : ""}</div>`).join("")}
+    ${list.length < 8 ? `<button class="btn slim" data-act="add" data-arg="${key}">+ Ajouter ${teams ? "une équipe" : "un joueur"}</button>` : ""}`;
+}
+const readList = (key, list) => document.querySelectorAll(`[data-${key}]`).forEach((el) => { list[+el.getAttribute(`data-${key}`)] = el.value.trim(); });
+const listOf = (key) => (key === "imp" ? settings.impNames : settings.names);
+const redraw = (key) => (key === "imp" ? impSetup() : home());
 
 function home() {
-  const names = settings.names;
+  const teams = settings.mode === "equipes", saved = store.get("game", null);
   render(`<div class="col6 top"><span class="label">Le quiz où il ne faut pas tomber</span><h1 class="title">Trou Noir</h1></div>
-  <div class="card col12"><span class="label">Joueurs</span>
-    ${names.map((n, i) => `<div class="row g10"><input class="txt" data-name="${i}" value="${esc(n)}" maxlength="14" placeholder="Joueur ${i + 1}" aria-label="Nom du joueur ${i + 1}">${names.length > 2 ? `<button class="btn sq" data-act="rm" data-arg="${i}" aria-label="Retirer ce joueur">×</button>` : ""}</div>`).join("")}
-    ${names.length < 8 ? `<button class="btn slim" data-act="add">+ Ajouter un joueur</button>` : ""}
+  ${saved ? `<button class="btn dark big" data-act="resume">Reprendre la partie<span class="small sub">${saved.players.map((p) => esc(p.name)).join(", ")}</span></button>` : ""}
+  <div class="card col12"><div class="seg two">
+    <button class="btn seg-b ${!teams ? "on" : ""}" data-act="mode" data-arg="solo">Chacun pour soi</button>
+    <button class="btn seg-b ${teams ? "on" : ""}" data-act="mode" data-arg="equipes">En équipes</button></div>
+    <span class="label">${teams ? "Équipes" : "Joueurs"}</span>
+    ${namesEditor(settings.names, "name", teams)}
+    ${teams ? `<span class="small">Chaque équipe se concerte avant de répondre : le chrono a 10 secondes de plus.</span>` : ""}
   </div>
+  <div class="card col12"><span class="label">Thèmes</span><div class="chips">
+    ${Object.entries(THEMES).map(([k, t]) => `<button class="chip ${settings.themes.includes(k) ? "on" : ""}" style="--c:${t.color}" data-act="theme" data-arg="${k}" aria-pressed="${settings.themes.includes(k)}">${t.name}</button>`).join("")}
+  </div><span class="small">Au moins deux thèmes.</span></div>
   <div class="card col12"><span class="label">Durée</span><div class="seg">
     ${Object.entries(DUREES).map(([k, v]) => `<button class="btn seg-b ${settings.duree === k ? "on" : ""}" data-act="duree" data-arg="${k}"><span>${v.label}</span><span class="small">${v.hint}</span></button>`).join("")}
   </div></div>
-  <div class="grow"></div>
-  <button class="btn dark big" data-act="start">Lancer la partie</button>
+  <button class="btn ${saved ? "" : "dark "}big" data-act="start">${saved ? "Nouvelle partie" : "Lancer la partie"}</button>
+  <button class="btn" data-act="imp">Autre jeu : L’Imposteur</button>
   <div class="row center g10"><button class="link" data-act="palmares">Palmarès</button><button class="link" data-act="rules">Les règles</button></div>`);
 }
-const readNames = () => { document.querySelectorAll("[data-name]").forEach((el) => { settings.names[+el.dataset.name] = el.value.trim(); }); };
-actions.add = () => { readNames(); settings.names.push(""); home(); const last = document.querySelector(`[data-name="${settings.names.length - 1}"]`); last && last.focus(); };
-actions.rm = (i) => { readNames(); settings.names.splice(+i, 1); home(); };
-actions.duree = (k) => { readNames(); settings.duree = k; home(); };
+const readNames = () => readList("name", settings.names);
+actions.add = (key) => { const l = listOf(key); readList(key, l); l.push(""); redraw(key); const last = document.querySelector(`[data-${key}="${l.length - 1}"]`); last && last.focus(); };
+actions.rm = (arg) => { const [key, i] = arg.split(":"), l = listOf(key); readList(key, l); l.splice(+i, 1); redraw(key); };
+actions.duree = (k) => { readNames(); settings.duree = k; saveSettings(); home(); };
+actions.mode = (m) => { readNames(); settings.mode = m; saveSettings(); home(); };
+actions.theme = (k) => {
+  readNames();
+  const on = settings.themes.includes(k);
+  if (on && settings.themes.length <= 2) { haptic(2); shake(); return; }
+  settings.themes = on ? settings.themes.filter((t) => t !== k) : [...settings.themes, k];
+  saveSettings(); home();
+};
+actions.resume = () => { G = store.get("game", null); if (!G) return home(); if (G.pending) { delete G.pending; actions.next(); } else passScreen(); };
 actions.start = () => {
   readNames();
-  settings.names = settings.names.map((n, i) => n || `Joueur ${i + 1}`);
-  store.set("settings", settings);
+  settings.names = settings.names.map((n, i) => n || (settings.mode === "equipes" ? `Équipe ${i + 1}` : `Joueur ${i + 1}`));
+  saveSettings();
   const start = DUREES[settings.duree].start;
-  G = { players: settings.names.map((name) => ({ name, lvl: start, shown: start, shield: false, j5050: 1, jpass: 1, st: { th: {}, streak: 0, best: 0, hard: 0, easy: 0, turns: 0, ok: 0, n: 0 } })), cur: 0, turns: 0 };
+  G = { mode: settings.mode, themes: settings.themes.slice(), players: settings.names.map((name) => ({ name, lvl: start, shown: start, shield: false, j5050: 1, jpass: 1, st: { th: {}, streak: 0, best: 0, hard: 0, easy: 0, turns: 0, ok: 0, n: 0 } })), cur: 0, turns: 0 };
   passScreen();
 };
 actions.home = () => home();
@@ -769,11 +806,12 @@ actions.rules = () => {
   render(`<div class="row between"><span class="label">Les règles</span><button class="btn slim" data-act="home">Retour</button></div>
   <div class="card col10 rules">
     <p><b>Le but :</b> ne pas tomber dans le Trou noir. Tout le monde part en haut de l’échelle de QI.</p>
-    <p><b>À ton tour :</b> un thème tombe. Tu choisis ta mise, puis tu réponds avant la fin du chrono (10 s pour un vrai ou faux, 20 s pour un QCM).</p>
+    <p><b>À ton tour :</b> un thème tombe. Tu choisis ta mise, puis tu réponds avant la fin du chrono (10 s pour un vrai ou faux, 20 s pour un QCM, 10 s de plus en équipes).</p>
     <p><b>Facile :</b> une erreur coûte 1 cran.<br><b>Moyenne :</b> +1 si juste, −1 si faux.<br><b>Difficile :</b> +2 si juste, −2 si faux.</p>
     <p><b>Jokers :</b> chaque joueur a un 50/50 et un « Passer » par partie.</p>
     <p><b>Les événements</b> tombent au hasard : Vol, Duel, Bouclier, Tour de table.</p>
     <p><b>Fin :</b> dès que quelqu’un touche le fond. Le plus haut gagne.</p>
+    <p><b>Partie interrompue ?</b> Elle est gardée : rouvre le jeu et touche « Reprendre la partie ».</p>
   </div>
   <div class="card col10"><span class="small">${vus} questions déjà vues sur ${total}. Elles ne reviennent pas avant d’avoir fait le tour.</span>
   <button class="btn slim" data-act="reset">Remettre toutes les questions en jeu</button></div>`);
@@ -792,8 +830,9 @@ const P = () => G.players[G.cur];
 const jokerLine = (p) => { const j = [p.j5050 && "50/50", p.jpass && "Passer"].filter(Boolean); return j.length ? `Jokers : ${j.join(" · ")}` : "Plus de jokers"; };
 
 function passScreen() {
+  store.set("game", G);
   const p = P();
-  render(`<span class="label">Passe le téléphone à</span><h1 class="title">${esc(p.name)}</h1>
+  render(`<span class="label">${G.mode === "equipes" ? "Au tour de l’équipe" : "Passe le téléphone à"}</span><h1 class="title">${esc(p.name)}</h1>
   <p class="lead">QI ${qi(p.lvl)} · ${LEVELS[p.lvl]}</p>
   <div class="row g10 wrap">${p.shield ? `<span class="pill">Bouclier actif</span>` : ""}<span class="pill">${jokerLine(p)}</span></div>
   ${ladder(G.cur)}<div class="grow"></div>
@@ -801,7 +840,8 @@ function passScreen() {
   <button class="link" data-act="quit">Arrêter la partie</button>`);
 }
 actions.quit = () => render(`<h1 class="title">Arrêter la partie ?</h1><p class="lead">Les scores de cette partie seront perdus.</p><div class="grow"></div>
-  <button class="btn dark big" data-act="home">Oui, arrêter</button><button class="btn big" data-act="back">Non, continuer</button>`);
+  <button class="btn dark big" data-act="quitok">Oui, arrêter</button><button class="btn big" data-act="back">Non, continuer</button>`);
+actions.quitok = () => { store.set("game", null); home(); };
 actions.back = () => passScreen();
 actions.go = () => {
   if (G.turns >= G.players.length && Math.random() < 0.3) return eventScreen(rand(["vol", "duel", "bouclier", "tour", "vol", "duel"]));
@@ -809,7 +849,7 @@ actions.go = () => {
 };
 
 function themeScreen(ctx) {
-  const t = rand(Object.keys(THEMES)), th = THEMES[t], p = P();
+  const t = rand(G.themes || Object.keys(THEMES)), th = THEMES[t], p = P();
   G.turn = { t, ...ctx };
   render(`<div class="row between"><span class="pill dark">À toi, ${esc(p.name)}</span>${p.shield ? `<span class="pill">Bouclier actif</span>` : ""}</div>
   <div class="col6"><span class="label">Le thème</span><h1 class="title">${th.name}</h1></div>
@@ -861,6 +901,7 @@ function resolveTurn(ok, val) {
   resultScreen(ok ? "Bien joué !" : val === null ? "Temps écoulé." : "Raté.", q, lines);
 }
 function resultScreen(title, q, lines, extra = "") {
+  store.set("game", Object.assign({}, G, { pending: true }));
   const th = THEMES[q.t];
   render(`<div class="col6"><span class="label">${th.name}</span><h1 class="title">${title}</h1></div>
   <div class="card col10"><span class="label">La réponse</span>${q.type === "flag" ? flagSvg(q.flag).replace('class="flag', 'class="flag mini') : ""}<div class="answer">${answerHtml(q)}</div></div>${extra}
@@ -902,7 +943,7 @@ actions.evt = (arg) => {
 };
 
 function duel(target) {
-  const a = G.cur, q = pick(null, 2, ["qcm"]), names = [G.players[a].name, G.players[target].name], answers = [];
+  const a = G.cur, q = pick(rand(G.themes || Object.keys(THEMES)), 2, ["qcm"]), names = [G.players[a].name, G.players[target].name], answers = [];
   const step = (k) => {
     const who = [a, target][k];
     render(`<span class="label">Duel · question secrète</span><h1 class="title">${esc(G.players[who].name)}</h1><p class="lead">Les autres, on ne regarde pas.</p><div class="grow"></div><button class="btn dark big" data-act="duelgo">Je suis prêt·e</button>`, CREAM);
@@ -922,7 +963,7 @@ function duel(target) {
 }
 
 function tourDeTable() {
-  const q = pick(null, rand([1, 2, 3]), ["est"]), n = G.players.length, order = [...Array(n).keys()].map((k) => (G.cur + k) % n), vals = {};
+  const q = pick(rand(G.themes || Object.keys(THEMES)), rand([1, 2, 3]), ["est"]), n = G.players.length, order = [...Array(n).keys()].map((k) => (G.cur + k) % n), vals = {};
   const step = (k) => {
     const idx = order[k], p = G.players[idx];
     render(`<span class="label">Tour de table · en secret</span><h1 class="title">${esc(p.name)}</h1><p class="lead">Les autres, on ne regarde pas.</p><div class="grow"></div><button class="btn dark big" data-act="tdtgo">Je suis prêt·e</button>`, CREAM);
@@ -968,6 +1009,7 @@ function themesOf(p) {
   return `<span class="small">Point fort : ${THEMES[b.t].name} (${b.v[0]}/${b.v[1]}) · Point faible : ${THEMES[w.t].name} (${w.v[0]}/${w.v[1]})</span>`;
 }
 function gameOver(loser) {
+  store.set("game", null);
   savePalmares(loser);
   const top = Math.max(...G.players.map((p) => p.lvl)), ranking = G.players.slice().sort((x, y) => y.lvl - x.lvl);
   const winners = ranking.filter((p) => p.lvl === top).map((p) => esc(p.name));
@@ -980,6 +1022,70 @@ function gameOver(loser) {
   <button class="btn big" data-act="start">Revanche</button>
   <div class="row center g10"><button class="link light" data-act="palmares">Palmarès</button><button class="link light" data-act="home">Accueil</button></div>`, INK);
 }
+
+// ───────── L’Imposteur ─────────
+const MOTS = {
+  "Noël": ["Sapin", "Bûche", "Guirlande", "Renne", "Cheminée", "Chaussette", "Marché de Noël", "Vin chaud", "Pain d’épices", "Traîneau", "Réveillon", "Calendrier de l’Avent"],
+  "Voyage": ["Valise", "Aéroport", "Passeport", "Avion", "Hôtel", "Carte postale", "Souvenir", "Train de nuit", "Musée", "Château", "Plan de métro", "Douane"],
+  "Maison": ["Canapé", "Frigo", "Lave-linge", "Aspirateur", "Oreiller", "Douche", "Balcon", "Télécommande", "Grille-pain", "Escalier"],
+  "Animaux": ["Girafe", "Pingouin", "Kangourou", "Hérisson", "Dauphin", "Chameau", "Koala", "Perroquet", "Ours polaire", "Écureuil", "Flamant rose", "Pieuvre"],
+  "À table": ["Raclette", "Croissant", "Sushi", "Pizza", "Crêpe", "Fondue", "Kebab", "Macaron", "Frites", "Pierogi", "Choucroute", "Glace"],
+  "Métiers": ["Pompier", "Boulanger", "Dentiste", "Astronaute", "Facteur", "Pilote", "Coiffeur", "Magicien", "Jardinier", "Journaliste"],
+  "Lieux": ["Plage", "Piscine", "Cinéma", "Bibliothèque", "Camping", "Boîte de nuit", "Stade", "Montagne", "Supermarché", "Zoo", "Fête foraine"],
+  "Objets": ["Parapluie", "Lunettes de soleil", "Brosse à dents", "Trottinette", "Appareil photo", "Montre", "Bougie", "Clé", "Casque audio", "Miroir"],
+  "Sport": ["Ski", "Surf", "Tennis", "Bowling", "Escalade", "Plongée", "Patin à glace", "Pétanque", "Karaté", "Équitation"],
+};
+let I = null;
+function impSetup() {
+  if (!settings.impNames) settings.impNames = settings.mode === "solo" && settings.names.length >= 3 ? settings.names.slice() : [...settings.names.slice(0, 2), ""];
+  const n = settings.impNames.length;
+  render(`<div class="row between"><span class="label">Autre jeu</span><button class="btn slim" data-act="home">Retour</button></div>
+  <div class="col6"><h1 class="title">L’Imposteur</h1><p class="lead">Tout le monde reçoit le même mot, sauf l’imposteur. Chacun dit un mot à son tour, puis on vote pour le démasquer.</p></div>
+  <div class="card col12"><span class="label">Joueurs (3 minimum)</span>${namesEditor(settings.impNames, "imp", false)}</div>
+  <div class="card col12"><span class="label">Indice pour l’imposteur</span><div class="seg two">
+    <button class="btn seg-b ${settings.impHint ? "on" : ""}" data-act="imphint" data-arg="1">Il voit la catégorie</button>
+    <button class="btn seg-b ${!settings.impHint ? "on" : ""}" data-act="imphint" data-arg="0">Aucun indice</button></div></div>
+  <div class="grow"></div>
+  <button class="btn dark big" data-act="impstart" ${n < 3 ? "disabled" : ""}>${n < 3 ? "Ajoute un 3ᵉ joueur" : "Distribuer les mots"}</button>`, "#B7F0E4");
+}
+actions.imp = () => { readNames(); saveSettings(); impSetup(); };
+actions.imphint = (v) => { readList("imp", settings.impNames); settings.impHint = v === "1"; saveSettings(); impSetup(); };
+actions.impstart = () => {
+  readList("imp", settings.impNames);
+  settings.impNames = settings.impNames.map((n, i) => n || `Joueur ${i + 1}`);
+  saveSettings();
+  const names = settings.impNames, cat = rand(Object.keys(MOTS)), word = rand(MOTS[cat]);
+  I = { names, cat, word, imp: Math.floor(Math.random() * names.length), first: Math.floor(Math.random() * names.length), k: 0 };
+  impPass();
+};
+function impPass() {
+  const name = I.names[I.k];
+  render(`<span class="label">Distribution ${I.k + 1}/${I.names.length}</span><h1 class="title">Passe le téléphone à ${esc(name)}</h1>
+  <p class="lead">Les autres, on ne regarde pas.</p><div class="grow"></div>
+  <button class="btn dark big" data-act="impsee">Je suis ${esc(name)}, voir mon mot</button>`, "#B7F0E4");
+}
+actions.impsee = () => {
+  const isImp = I.k === I.imp;
+  haptic(1);
+  render(`<span class="label">${esc(I.names[I.k])}, ton mot</span>
+  <div class="card col10 secret pop">${isImp ? `<span class="label">Tu es</span><span class="word">l’imposteur</span>${settings.impHint ? `<span class="lead">Catégorie : ${I.cat}</span>` : `<span class="lead">Aucun indice. Écoute bien les autres.</span>`}` : `<span class="label">${I.cat}</span><span class="word">${esc(I.word)}</span>`}</div>
+  <p class="small">${isImp ? "Fais comme si tu savais. Personne ne doit le deviner." : "Retiens-le. Attention à ne pas être trop clair : l’imposteur écoute."}</p>
+  <div class="grow"></div><button class="btn dark big" data-act="impnext">J’ai vu, cacher</button>`, "#B7F0E4");
+};
+actions.impnext = () => { I.k++; if (I.k < I.names.length) impPass(); else impTalk(); };
+function impTalk() {
+  render(`<span class="label">À vous de jouer</span><h1 class="title">${esc(I.names[I.first])} commence</h1>
+  <div class="card col10 rules"><p>Chacun dit <b>un seul mot</b> en lien avec le sien, à tour de rôle, dans le sens des aiguilles d’une montre.</p>
+  <p>Faites deux tours, puis votez tous en même temps en pointant quelqu’un du doigt.</p>
+  <p>Si l’imposteur est démasqué, il a une dernière chance : deviner le mot pour gagner quand même.</p></div>
+  <div class="grow"></div><button class="btn dark big" data-act="impreveal">On a voté, révéler</button>`, "#B7F0E4");
+}
+actions.impreveal = () => {
+  haptic(2);
+  render(`<span class="label">Révélation</span><h1 class="title pop">${esc(I.names[I.imp])} était l’imposteur</h1>
+  <div class="card col10"><span class="label">Le mot était</span><span class="word">${esc(I.word)}</span><span class="small">Catégorie : ${I.cat}</span></div>
+  <div class="grow"></div><button class="btn dark big" data-act="impstart">Nouvelle manche</button><button class="link" data-act="home">Retour au quiz</button>`, "#B7F0E4");
+};
 
 home();
 if ("serviceWorker" in navigator && location.protocol === "https:" && !location.hostname.endsWith("claudeusercontent.com")) navigator.serviceWorker.register("sw.js").catch(() => {});

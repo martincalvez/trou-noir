@@ -94,6 +94,15 @@ button { font: inherit; }
 @keyframes hole { 0% { transform: scale(0); } 35% { transform: scale(3); } 100% { transform: scale(60); } }
 .victim { position: relative; background: #fff; border: 2.5px solid #161616; border-radius: 999px; padding: 8px 18px; font-weight: 800; font-size: 28px; animation: victim 1.25s cubic-bezier(.55,0,.75,.1) .25s forwards; }
 @keyframes victim { to { transform: rotate(720deg) scale(0); opacity: 0; } }
+.seg.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.seg.two .seg-b { min-height: 52px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-size: 15px; font-weight: 700; color: var(--ink); background: #fff; border: 2.5px solid var(--ink); border-radius: 999px; padding: 10px 14px; min-height: 44px; cursor: pointer; opacity: .55; text-decoration: line-through; }
+.chip.on { background: var(--c); opacity: 1; text-decoration: none; box-shadow: 0 3px 0 var(--ink); }
+.btn .sub { display: block; width: 100%; font-weight: 500; opacity: .8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.btn.big:has(.sub) { flex-direction: column; }
+.secret { align-items: center; text-align: center; padding: 28px 16px; }
+.word { font-size: 40px; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; overflow-wrap: anywhere; }
 .shake { animation: shake .4s; }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-10px); } 40% { transform: translateX(9px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
 @media (prefers-reduced-motion: reduce) { .shake, .enter > *, .pop, .btn.ok { animation: none !important; } .btn, body, .bar > i.lv { transition: none; } }
