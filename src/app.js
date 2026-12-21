@@ -110,19 +110,28 @@ function flagSvg(spec) {
 
 // ───────── Questions ─────────
 const allowed = () => (G && G.themes) || Object.keys(THEMES);
+// Le foot reste une petite part du sport
+const isFoot = (q) => q.t === "sp" && /foot|Ligue des champions|Mbappé|Lewandowski|Deuxième étoile/.test(q.q + JSON.stringify(q.items || ""));
 function draw(pool) {
   let from = pool.filter((q) => !seen.has(q.id));
   if (!from.length) { // tout a été vu : on ressort les plus anciennes
     const age = new Map([...seen].map((id, i) => [id, i]));
     from = pool.slice().sort((a, b) => age.get(a.id) - age.get(b.id)).slice(0, Math.ceil(pool.length / 3));
   }
+  const other = from.filter((q) => !isFoot(q));
+  if (other.length && other.length < from.length) from = Math.random() < 0.12 ? from.filter(isFoot) : other;
   const types = [...new Set(from.map((q) => q.type))], type = rand(types.flatMap((ty) => Array(WEIGHTS[ty]).fill(ty)));
   const q = rand(from.filter((x) => x.type === type));
   seen.delete(q.id); seen.add(q.id); saveSeen();
   return q;
 }
 const pickMise = (theme, d) => draw(QUESTIONS.filter((q) => q.t === theme && q.d === d));
-const pickEvent = (types, d) => draw(QUESTIONS.filter((q) => allowed().includes(q.t) && types.includes(q.type) && (!d || q.d === d)));
+// Duels et tours de table : chaque thème a sa chance, quel que soit son nombre de questions, et le sport deux fois moins
+function pickEvent(types, d) {
+  const pool = (t) => QUESTIONS.filter((q) => q.t === t && types.includes(q.type) && (!d || q.d === d));
+  const ok = allowed().filter((t) => pool(t).length), fresh = ok.filter((t) => pool(t).some((q) => !seen.has(q.id)));
+  return draw(pool(rand((fresh.length ? fresh : ok).flatMap((t) => (t === "sp" ? [t] : [t, t])))));
+}
 // Tous les thèmes passent avant qu’un thème revienne ; ceux qui ont encore du neuf aux trois niveaux passent d’abord
 const stocked = (t) => [1, 2, 3].every((d) => QUESTIONS.some((q) => q.t === t && q.d === d && !seen.has(q.id)));
 function nextTheme() {
@@ -130,7 +139,9 @@ function nextTheme() {
   if (!bag.some(stocked)) { const rest = shuffle(allowed().filter((t) => !bag.includes(t) && t !== G.lastT)); bag = bag.concat(rest); }
   if (!bag.length) bag = shuffle(allowed());
   const t = bag.find(stocked) || bag[0];
-  G.bag = bag.filter((x) => x !== t); G.lastT = t;
+  G.bag = bag.filter((x) => x !== t);
+  if (t === "sp" && allowed().length > 3) { G.skipSport = G.skipSport === undefined ? Math.random() < 0.5 : !G.skipSport; if (G.skipSport) return nextTheme(); } // le sport sort un tour sur deux
+  G.lastT = t;
   return t;
 }
 function answerHtml(q) {

@@ -25,7 +25,7 @@ def icon(n):
 for n in (180,192,512): icon(n).save(f'{D}/icon-{n}.png')
 json.dump({"name":"Trou Noir","short_name":"Trou Noir","start_url":"./","scope":"./","display":"standalone","background_color":"#FFD84D","theme_color":"#FFD84D","lang":"fr",
  "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]},open(f'{D}/manifest.webmanifest','w'),ensure_ascii=False,indent=1)
-V='trou-noir-v6'
+V='trou-noir-v7'
 files=['./','./index.html','./manifest.webmanifest','./fonts/bricolage-latin.woff2','./fonts/bricolage-latin-ext.woff2','./icon-180.png','./icon-192.png','./icon-512.png']
 open(f'{D}/sw.js','w').write(f"""const C="{V}";const F={json.dumps(files)};
 self.addEventListener("install",e=>{{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{{cache:"reload"}})))));self.skipWaiting();}});

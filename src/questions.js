@@ -138,7 +138,6 @@ F("a",3,"Remets dans l’ordre chronologique",[["La Croatie entre dans l’UE","
 // ───────── SPORT & DIVERS ─────────
 Q("sp",1,"Quel pays a remporté la Coupe du monde de football 2018 ?","La France","La Croatie","La Belgique","Le Brésil");
 Q("sp",1,"Quel pays a remporté la Coupe du monde de football 2022 ?","L’Argentine","La France","La Croatie","Le Maroc");
-Q("sp",1,"Combien de joueurs une équipe de foot aligne-t-elle sur le terrain ?","11","10","12","9");
 Q("sp",1,"Dans quel sport Teddy Riner s’est-il illustré ?","Le judo","La lutte","Le rugby","La boxe");
 Q("n",1,"Combien de pattes a une araignée ?","8","6","10","12");
 Q("n",1,"Quel est le plus grand animal du monde ?","La baleine bleue","L’éléphant d’Afrique","Le cachalot","Le requin-baleine");
@@ -152,7 +151,6 @@ Q("sp",2,"Quel nageur français a remporté quatre titres individuels aux JO de 
 Q("sp",2,"Qui a remporté le plus de fois Roland-Garros chez les hommes ?","Rafael Nadal","Novak Djokovic","Roger Federer","Björn Borg");
 Q("s",2,"Quel est l’os le plus long du corps humain ?","Le fémur","Le tibia","L’humérus","Le péroné");
 Q("s",2,"Combien de cases compte un échiquier ?","64","81","100","49");
-Q("sp",2,"Qui a remporté le Ballon d’or 2023 ?","Lionel Messi","Erling Haaland","Kylian Mbappé","Karim Benzema");
 Q("s",2,"Quel est l’élément le plus abondant dans l’Univers ?","L’hydrogène","L’hélium","L’oxygène","Le carbone");
 Q("sp",2,"Quel pays a remporté la Coupe du monde de rugby 2023 ?","L’Afrique du Sud","La Nouvelle-Zélande","La France","L’Irlande");
 Q("s",2,"Quelle est, environ, la vitesse de la lumière ?","300 000 km/s","30 000 km/s","3 millions de km/s","150 000 km/s");
@@ -173,7 +171,6 @@ E("s",3,"À combien de degrés Fahrenheit l’eau bout-elle ?",212,5,"°F");
 E("s",3,"Quelle distance moyenne sépare la Terre de la Lune ?",384400,30000,"km");
 F("sp",1,"Remets dans l’ordre chronologique",[["Les JO de Londres","2012"],["Le Mondial en Russie","2018"],["Les JO de Tokyo","2021"],["Les JO de Paris","2024"]]);
 F("s",2,"Remets dans l’ordre chronologique",[["L’imprimerie de Gutenberg","≈ 1450"],["La première photographie","1826"],["Le premier vol des frères Wright","1903"],["Le premier iPhone","2007"]]);
-F("sp",3,"Remets dans l’ordre chronologique",[["Première étoile des Bleus","1998"],["La Grèce championne d’Europe","2004"],["Première étoile de l’Espagne","2010"],["Deuxième étoile des Bleus","2018"]]);
 
 const V = (t, d, q, v) => L.push({ type: "vf", t, d, q, v });
 const FL = (d, name, flag, ...others) => L.push({ type: "flag", t: "g", d, q: "À quel pays appartient ce drapeau ?", c: [name, ...others], flag });
@@ -297,7 +294,6 @@ FL(3,"Maurice","h:#EA2839,#1A206D,#FFD500,#00A551","Les Seychelles","La Lituanie
 Q("a",1,"Quel réseau de vidéos courtes, venu de Chine, a explosé pendant le confinement de 2020 ?","TikTok","Vine","Snapchat","Twitch");
 Q("c",1,"Quelle série raconte le règne d’Elizabeth II ?","The Crown","Downton Abbey","La Chronique des Bridgerton","Peaky Blinders");
 Q("a",1,"Quelle console Nintendo est sortie en 2017 ?","La Switch","La Wii U","La 3DS","La GameCube");
-Q("sp",1,"Quel pays a accueilli la Coupe du monde de football 2022 ?","Le Qatar","La Russie","Les Émirats arabes unis","L’Arabie saoudite");
 Q("c",1,"Quel film Pixar de 2024 replonge dans les émotions de Riley, devenue ado ?","Vice-versa 2","Élémentaire","Luca","Soul");
 Q("c",2,"Quel film a remporté l’Oscar du meilleur film en 2024 ?","Oppenheimer","Barbie","Killers of the Flower Moon","Pauvres créatures");
 Q("m",2,"Qui a chanté « Flowers », un des plus gros tubes de 2023 ?","Miley Cyrus","Dua Lipa","Rihanna","Shakira");
@@ -320,7 +316,6 @@ V("m",2,"Daft Punk est un duo britannique.",false);
 V("a",2,"La Finlande a rejoint l’OTAN en 2023.",true);
 V("a",2,"Netflix a été fondé avant YouTube.",true);
 V("c",2,"Barbie et Oppenheimer sont sortis le même jour aux États-Unis.",true);
-V("sp",2,"La Coupe du monde 2022 s’est jouée en novembre et décembre.",true);
 V("a",2,"Pokémon Go a été développé par le studio Niantic.",true);
 V("a",2,"L’iPhone 15 a encore un port Lightning.",false);
 V("a",2,"Le télescope James Webb a été lancé en 2021.",true);
@@ -588,17 +583,13 @@ Q("s",3,"De quel instrument joue Sherlock Holmes ?","Du violon","Du piano","De l
 V("s",1,"La Joconde est exposée au musée d’Orsay.",false);
 V("s",1,"Un kilo de plumes est plus léger qu’un kilo de plomb.",false);
 V("s",1,"La Terre fait le tour du Soleil en environ 365 jours.",true);
-V("sp",1,"Kylian Mbappé a joué au PSG avant le Real Madrid.",true);
 V("s",2,"Mozart était autrichien.",true);
 V("s",2,"Le Louvre est le musée le plus visité du monde.",true);
 V("n",2,"Le cheval peut dormir debout.",true);
 V("n",3,"Les koalas boivent beaucoup d’eau.",false);
-V("sp",3,"La Coupe du monde féminine de football existe depuis 1991.",true);
 V("sp",3,"On a déjà joué au golf sur la Lune.",true);
 V("n",3,"L’escargot a des dents.",true);
-E("sp",1,"Combien de joueurs sont sur le terrain pendant un match de foot, en tout ?",22,1,"joueurs");
 E("sp",2,"En quelle année ont eu lieu les premiers Jeux olympiques modernes ?",1896,4);
-E("sp",2,"Combien d’équipes ont joué la Coupe du monde de football 2026 ?",48,4,"équipes");
 E("n",3,"Quelle vitesse maximale un guépard peut-il atteindre ?",110,15,"km/h");
 F("sp",3,"Remets dans l’ordre chronologique",[["Les premiers JO modernes","1896"],["Le premier Tour de France","1903"],["La première Coupe du monde de foot","1930"],["Le premier Super Bowl","1967"]]);
 
@@ -783,7 +774,6 @@ Q("sp",1,"Quelle est la longueur d’une piscine olympique ?","50 m","25 m","100
 Q("sp",1,"Dans quel pays le rugby est-il né ?","L’Angleterre","La France","La Nouvelle-Zélande","L’Irlande");
 Q("sp",1,"Dans quel sport brille Antoine Dupont ?","Le rugby","Le football","Le handball","Le judo");
 Q("sp",1,"Quel est le club de football de Marseille ?","L’OM","L’OL","Le LOSC","Le FC Nantes");
-Q("sp",1,"Dans quel stade joue l’équipe de France de football ?","Le Stade de France","Le Parc des Princes","Le Vélodrome","Le Groupama Stadium");
 Q("sp",1,"Que veut dire « KO » en boxe ?","Knock-out","Kick-off","Kilo officiel","Kimono obligatoire");
 Q("sp",1,"Quelle ville a accueilli les JO d’été 2012 ?","Londres","Pékin","Athènes","Rio de Janeiro");
 Q("sp",1,"Combien d’anneaux compte le drapeau olympique ?","5","4","6","7");
@@ -809,12 +799,9 @@ Q("sp",3,"Dans quel pays se trouve le circuit de F1 de Spa-Francorchamps ?","La 
 Q("sp",3,"Quel judoka français a remporté trois titres olympiques individuels ?","Teddy Riner","David Douillet","Djamel Bouras","Frédéric Demontfaucon");
 Q("sp",3,"Quel biathlète français a gagné 7 gros globes de cristal d’affilée ?","Martin Fourcade","Quentin Fillon Maillet","Raphaël Poirée","Simon Desthieux");
 V("sp",1,"Au handball, un joueur de champ a le droit de jouer le ballon au pied.",false);
-V("sp",1,"La Coupe du monde de football a lieu tous les quatre ans.",true);
 V("sp",2,"Le mot « marathon » vient d’une ville grecque.",true);
 V("sp",2,"Au golf, le « par » est le nombre de coups prévu pour un trou.",true);
-V("sp",2,"Le PSG n’a jamais gagné la Ligue des champions.",false);
 V("sp",3,"Un match de NBA dure 48 minutes de jeu effectif.",true);
-E("sp",1,"En quelle année la France a-t-elle gagné sa première Coupe du monde de football ?",1998,1);
 E("sp",3,"Quelle est la longueur d’un court de tennis ?",23.77,1,"m");
 F("sp",2,"Remets dans l’ordre chronologique",[["Premier titre olympique de Teddy Riner","2012"],["Le Portugal champion d’Europe","2016"],["Deuxième étoile des Bleus","2018"],["Le PSG champion d’Europe","2025"]]);
 
@@ -896,8 +883,6 @@ V("s",3,"Un ichtyologue étudie les poissons.",true);
 
 // Mondial 2026
 Q("sp",1,"Quel pays a remporté la Coupe du monde de football 2026 ?","L’Espagne","L’Argentine","La France","L’Angleterre");
-Q("sp",2,"Qui a fini meilleur buteur de la Coupe du monde 2026 ?","Kylian Mbappé","Lionel Messi","Lamine Yamal","Harry Kane");
-Q("sp",3,"Qui a marqué le but de la victoire en finale de la Coupe du monde 2026 ?","Ferran Torres","Lamine Yamal","Dani Olmo","Pedri");
 
 // ───────── LOT 6 : surtout du difficile ─────────
 Q("c",3,"Qui a réalisé « Psychose » ?","Alfred Hitchcock","Stanley Kubrick","Orson Welles","Billy Wilder");
