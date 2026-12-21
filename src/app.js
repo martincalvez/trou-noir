@@ -3,8 +3,12 @@
 const THEMES = {
   h: { name: "Histoire", color: "#FF9A4D" },
   g: { name: "Géo", color: "#7FB8FF" },
-  a: { name: "Actu & culture", color: "#C9A7FF" },
-  s: { name: "Sport & divers", color: "#9BE08A" },
+  a: { name: "Actu & web", color: "#C9A7FF" },
+  c: { name: "Ciné & séries", color: "#FF6B6B" },
+  m: { name: "Musique & stars", color: "#F2A0E8" },
+  sp: { name: "Sport", color: "#9BE08A" },
+  n: { name: "Animaux", color: "#E8C77A" },
+  s: { name: "Métiers & divers", color: "#8FE3E0" },
   p: { name: "Spécial Pologne", color: "#FF8FA3" },
 };
 const YELLOW = "#FFD84D", CREAM = "#FFF6EC", INK = "#161616";
@@ -212,6 +216,7 @@ let G = null;
 const settings = Object.assign({ names: ["Lola", "Martin"], duree: "courte", themes: Object.keys(THEMES), mode: "solo", impNames: null, impHint: true }, store.get("settings", {}));
 settings.themes = settings.themes.filter((t) => THEMES[t]);
 if (settings.themes.length < 2) settings.themes = Object.keys(THEMES);
+if (!settings.themesV2) { settings.themes = Object.keys(THEMES).filter((t) => settings.themes.includes(t) || ["c", "m", "sp", "n"].includes(t)); settings.themesV2 = true; store.set("settings", settings); }
 const saveSettings = () => store.set("settings", settings);
 const bonus = () => (G && G.mode === "equipes" ? 10 : 0);
 
@@ -436,7 +441,7 @@ function duel(target) {
 }
 
 function tourDeTable() {
-  const q = pick(rand(G.themes || Object.keys(THEMES)), rand([1, 2, 3]), ["est"]), n = G.players.length, order = [...Array(n).keys()].map((k) => (G.cur + k) % n), vals = {};
+  const q = pick(rand((G.themes || Object.keys(THEMES)).filter((t) => QUESTIONS.some((x) => x.t === t && x.type === "est"))), rand([1, 2, 3]), ["est"]), n = G.players.length, order = [...Array(n).keys()].map((k) => (G.cur + k) % n), vals = {};
   const step = (k) => {
     const idx = order[k], p = G.players[idx];
     render(`<span class="label">Tour de table · en secret</span><h1 class="title">${esc(p.name)}</h1><p class="lead">Les autres, on ne regarde pas.</p><div class="grow"></div><button class="btn dark big" data-act="tdtgo">Je suis prêt·e</button>`, CREAM);
