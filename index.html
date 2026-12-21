@@ -115,6 +115,8 @@ button { font: inherit; }
 .secret { align-items: center; text-align: center; padding: var(--s7) var(--s4); }
 .word { font-size: 40px; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; overflow-wrap: anywhere; }
 .small-btns .btn { min-height: 56px; font-size: 17px; }
+.dock { position: sticky; bottom: 0; z-index: 2; margin: 0 calc(var(--pad-screen) * -1) calc((env(safe-area-inset-bottom) + var(--s6)) * -1); padding: var(--s3) var(--pad-screen) calc(env(safe-area-inset-bottom) + var(--s4)); background: #FFD84D; border-top: 2.5px solid var(--ink); }
+.dock .btn { width: 100%; }
 .shake { animation: shake .4s; }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-10px); } 40% { transform: translateX(9px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
 @media (prefers-reduced-motion: reduce) { .shake, .enter > *, .pop, .btn.ok { animation: none !important; } .btn, body, .bar > i.lv { transition: none; } }
@@ -221,37 +223,37 @@ F("g",2,"Classe du plus haut au moins haut",[["L’Everest","8 849 m"],["L’Aco
 F("g",3,"Classe du plus long au plus court",[["Le Danube","≈ 2 850 km"],["Le Rhin","≈ 1 230 km"],["La Loire","≈ 1 010 km"],["La Seine","≈ 780 km"]]);
 
 // ───────── ACTU & CULTURE RÉCENTE ─────────
-Q("a",1,"Quelle ville a accueilli les Jeux olympiques d’été 2024 ?","Paris","Los Angeles","Tokyo","Londres");
+Q("sp",1,"Quelle ville a accueilli les Jeux olympiques d’été 2024 ?","Paris","Los Angeles","Tokyo","Londres");
 Q("a",1,"Quel réseau social a été renommé « X » en 2023 ?","Twitter","Facebook","Snapchat","TikTok");
 Q("a",1,"En quelle année la cathédrale Notre-Dame de Paris a-t-elle brûlé ?","2019","2017","2020","2021");
-Q("a",1,"Quelle série espagnole raconte le braquage de la Fabrique nationale de la monnaie ?","La casa de papel","Élite","Narcos","Vis a vis");
-Q("a",1,"Quelle chanteuse a mené la tournée géante « The Eras Tour » ?","Taylor Swift","Beyoncé","Adele","Dua Lipa");
+Q("c",1,"Quelle série espagnole raconte le braquage de la Fabrique nationale de la monnaie ?","La casa de papel","Élite","Narcos","Vis a vis");
+Q("m",1,"Quelle chanteuse a mené la tournée géante « The Eras Tour » ?","Taylor Swift","Beyoncé","Adele","Dua Lipa");
 Q("a",1,"Quel assistant d’IA, lancé par OpenAI fin 2022, a fait un carton ?","ChatGPT","Siri","Alexa","Copilot");
-Q("a",1,"Quel film de 2023, réalisé par Greta Gerwig, a fait rosir les cinémas ?","Barbie","Oppenheimer","Wonka","Dune");
+Q("c",1,"Quel film de 2023, réalisé par Greta Gerwig, a fait rosir les cinémas ?","Barbie","Oppenheimer","Wonka","Dune");
 Q("a",1,"Quel jeu mobile de 2016 faisait chasser des créatures dans la rue ?","Pokémon Go","Candy Crush","Clash Royale","Fortnite");
 Q("a",1,"Qui est devenu roi du Royaume-Uni en 2022 ?","Charles III","William","Edward","George");
 Q("a",1,"Quel jeu vidéo est le plus vendu de l’histoire ?","Minecraft","GTA V","Mario Kart 8","Wii Sports");
 Q("a",2,"Quel est le premier iPhone à être passé à l’USB-C ?","L’iPhone 15","L’iPhone 13","L’iPhone 14","L’iPhone 16");
-Q("a",2,"Quel duo français a annoncé sa séparation en 2021 ?","Daft Punk","Justice","Air","Cassius");
-Q("a",2,"Quel rappeur a sorti l’album « Civilisation » en 2021 ?","Orelsan","Nekfeu","Damso","Booba");
-Q("a",2,"Quel pays a remporté l’Eurovision 2024 ?","La Suisse","La Croatie","L’Ukraine","La France");
-Q("a",2,"Quel film coréen a été le premier en langue étrangère à remporter l’Oscar du meilleur film, en 2020 ?","Parasite","Old Boy","Decision to Leave","Minari");
-Q("a",2,"Quelle série coréenne de 2021 met en scène des jeux d’enfants mortels ?","Squid Game","Kingdom","Alice in Borderland","The Glory");
+Q("m",2,"Quel duo français a annoncé sa séparation en 2021 ?","Daft Punk","Justice","Air","Cassius");
+Q("m",2,"Quel rappeur a sorti l’album « Civilisation » en 2021 ?","Orelsan","Nekfeu","Damso","Booba");
+Q("m",2,"Quel pays a remporté l’Eurovision 2024 ?","La Suisse","La Croatie","L’Ukraine","La France");
+Q("c",2,"Quel film coréen a été le premier en langue étrangère à remporter l’Oscar du meilleur film, en 2020 ?","Parasite","Old Boy","Decision to Leave","Minari");
+Q("c",2,"Quelle série coréenne de 2021 met en scène des jeux d’enfants mortels ?","Squid Game","Kingdom","Alice in Borderland","The Glory");
 Q("a",2,"Quel télescope spatial, lancé fin 2021, a pris la relève de Hubble ?","James Webb","Kepler","Euclid","Spitzer");
 Q("a",2,"Quel monument parisien a rouvert ses portes en décembre 2024 ?","Notre-Dame de Paris","Le Louvre","Le Panthéon","Le Sacré-Cœur");
-Q("a",2,"Quelle chanteuse a chanté avec la Garde républicaine à la cérémonie d’ouverture de Paris 2024 ?","Aya Nakamura","Céline Dion","Lady Gaga","Juliette Armanet");
+Q("m",2,"Quelle chanteuse a chanté avec la Garde républicaine à la cérémonie d’ouverture de Paris 2024 ?","Aya Nakamura","Céline Dion","Lady Gaga","Juliette Armanet");
 Q("a",2,"Dans quelle ville a été signé l’accord sur le climat de 2015 ?","Paris","Glasgow","Copenhague","Kyoto");
 Q("a",2,"En quelle année est sorti le tout premier iPhone ?","2007","2005","2009","2010");
 Q("a",3,"Quel pays est devenu le 32ᵉ membre de l’OTAN, en 2024 ?","La Suède","La Finlande","La Norvège","L’Autriche");
 Q("a",3,"Quel nom a pris le pape élu en mai 2025 ?","Léon XIV","François II","Jean XXIV","Pie XIII");
-Q("a",3,"Quel film letton, avec un chat et sans dialogues, a gagné l’Oscar du film d’animation en 2025 ?","Flow","Le Robot sauvage","Vice-versa 2","Wallace et Gromit");
+Q("c",3,"Quel film letton, avec un chat et sans dialogues, a gagné l’Oscar du film d’animation en 2025 ?","Flow","Le Robot sauvage","Vice-versa 2","Wallace et Gromit");
 Q("a",3,"Quelle ville a accueilli l’Exposition universelle « 2020 », tenue en 2021-2022 ?","Dubaï","Osaka","Milan","Astana");
 Q("a",3,"Quel pays a fait du bitcoin une monnaie légale en 2021 ?","Le Salvador","Le Venezuela","L’Argentine","Le Panama");
 Q("a",3,"Quelle agence spatiale a posé le rover Perseverance sur Mars, en 2021 ?","La NASA","L’ESA","L’agence chinoise","Roscosmos");
 E("a",1,"En quelle année Instagram a-t-il été lancé ?",2010,1);
 E("a",1,"En quelle année est sorti Fortnite ?",2017,1);
 E("a",2,"En quelle année Netflix est-il arrivé en France ?",2014,1);
-E("a",2,"Combien d’athlètes environ ont participé aux JO de Paris 2024 ?",10500,1000,"athlètes");
+E("sp",2,"Combien d’athlètes environ ont participé aux JO de Paris 2024 ?",10500,1000,"athlètes");
 E("a",2,"Combien de jours a duré le premier confinement en France, au printemps 2020 ?",55,7,"jours");
 E("a",3,"Combien d’années Elizabeth II a-t-elle régné ?",70,3,"ans");
 F("a",1,"Remets dans l’ordre chronologique",[["Le premier iPhone","2007"],["Le lancement d’Instagram","2010"],["Pokémon Go","2016"],["ChatGPT","2022"]]);
@@ -297,7 +299,7 @@ E("s",3,"À combien de degrés Fahrenheit l’eau bout-elle ?",212,5,"°F");
 E("s",3,"Quelle distance moyenne sépare la Terre de la Lune ?",384400,30000,"km");
 F("sp",1,"Remets dans l’ordre chronologique",[["Les JO de Londres","2012"],["Le Mondial en Russie","2018"],["Les JO de Tokyo","2021"],["Les JO de Paris","2024"]]);
 F("s",2,"Remets dans l’ordre chronologique",[["L’imprimerie de Gutenberg","≈ 1450"],["La première photographie","1826"],["Le premier vol des frères Wright","1903"],["Le premier iPhone","2007"]]);
-F("sp",3,"Remets dans l’ordre chronologique",[["Première étoile des Bleus","1998"],["La Grèce championne d’Europe","2004"],["L’Espagne championne du monde","2010"],["Deuxième étoile des Bleus","2018"]]);
+F("sp",3,"Remets dans l’ordre chronologique",[["Première étoile des Bleus","1998"],["La Grèce championne d’Europe","2004"],["Première étoile de l’Espagne","2010"],["Deuxième étoile des Bleus","2018"]]);
 
 const V = (t, d, q, v) => L.push({ type: "vf", t, d, q, v });
 const FL = (d, name, flag, ...others) => L.push({ type: "flag", t: "g", d, q: "À quel pays appartient ce drapeau ?", c: [name, ...others], flag });
@@ -393,7 +395,7 @@ FL(1,"La Suisse","swiss","Le Danemark","L’Autriche","La Croatie");
 FL(2,"La Norvège","nordic2:#BA0C2F,#FFFFFF,#00205B","L’Islande","Le Danemark","La Finlande");
 FL(2,"L’Islande","nordic2:#02529C,#FFFFFF,#DC1E35","La Norvège","La Finlande","La Suède");
 FL(2,"L’Irlande","v:#169B62,#FFFFFF,#FF883E","La Côte d’Ivoire","L’Italie","L’Inde");
-FL(2,"La Roumanie","v:#002B7F,#FCD116,#CE1126","Le Tchad","La Moldavie","L’Andorre");
+FL(2,"La Roumanie","v:#002B7F,#FCD116,#CE1126","La Belgique","La Moldavie","L’Andorre");
 FL(2,"Le Mali","v:#14B53A,#FCD116,#CE1126","Le Sénégal","La Guinée","Le Cameroun");
 FL(2,"Le Nigeria","v:#008751,#FFFFFF,#008751","Le Niger","Le Pakistan","L’Irlande");
 FL(2,"Le Pérou","v:#D91023,#FFFFFF,#D91023","Le Canada","L’Autriche","La Lettonie");
@@ -404,7 +406,7 @@ FL(2,"La Lituanie","h:#FDB913,#006A44,#C1272D","La Bolivie","Le Ghana","La Bulga
 FL(2,"La Colombie","h:#FCD116*2,#003893,#CE1126","L’Équateur","Le Venezuela","La Roumanie");
 FL(2,"La Tchéquie","czech","La Slovaquie","La Pologne","Les Philippines");
 FL(2,"La Thaïlande","h:#A51931,#F4F5F8,#2D2A4A*2,#F4F5F8,#A51931","Le Costa Rica","Le Laos","Le Cambodge");
-FL(3,"Le Tchad","v:#002664,#FECB00,#C60C30","La Roumanie","La Moldavie","L’Andorre");
+FL(3,"Le Tchad","v:#002664,#FECB00,#C60C30","Le Mali","La Moldavie","L’Andorre");
 FL(3,"La Côte d’Ivoire","v:#F77F00,#FFFFFF,#009E60","L’Irlande","Le Niger","L’Inde");
 FL(3,"La Guinée","v:#CE1126,#FCD116,#009460","Le Mali","Le Sénégal","Le Ghana");
 FL(3,"Le Luxembourg","h:#EA141D,#FFFFFF,#51ADDA","Les Pays-Bas","La France","La Croatie");
@@ -419,43 +421,43 @@ FL(3,"Maurice","h:#EA2839,#1A206D,#FFD500,#00A551","Les Seychelles","La Lituanie
 
 // ───────── ACTU & CULTURE (suite) ─────────
 Q("a",1,"Quel réseau de vidéos courtes, venu de Chine, a explosé pendant le confinement de 2020 ?","TikTok","Vine","Snapchat","Twitch");
-Q("a",1,"Quelle série raconte le règne d’Elizabeth II ?","The Crown","Downton Abbey","La Chronique des Bridgerton","Peaky Blinders");
+Q("c",1,"Quelle série raconte le règne d’Elizabeth II ?","The Crown","Downton Abbey","La Chronique des Bridgerton","Peaky Blinders");
 Q("a",1,"Quelle console Nintendo est sortie en 2017 ?","La Switch","La Wii U","La 3DS","La GameCube");
-Q("a",1,"Quel pays a accueilli la Coupe du monde de football 2022 ?","Le Qatar","La Russie","Les Émirats arabes unis","L’Arabie saoudite");
-Q("a",1,"Quel film Pixar de 2024 replonge dans les émotions de Riley, devenue ado ?","Vice-versa 2","Élémentaire","Luca","Soul");
-Q("a",2,"Quel film a remporté l’Oscar du meilleur film en 2024 ?","Oppenheimer","Barbie","Killers of the Flower Moon","Pauvres créatures");
-Q("a",2,"Qui a chanté « Flowers », un des plus gros tubes de 2023 ?","Miley Cyrus","Dua Lipa","Rihanna","Shakira");
+Q("sp",1,"Quel pays a accueilli la Coupe du monde de football 2022 ?","Le Qatar","La Russie","Les Émirats arabes unis","L’Arabie saoudite");
+Q("c",1,"Quel film Pixar de 2024 replonge dans les émotions de Riley, devenue ado ?","Vice-versa 2","Élémentaire","Luca","Soul");
+Q("c",2,"Quel film a remporté l’Oscar du meilleur film en 2024 ?","Oppenheimer","Barbie","Killers of the Flower Moon","Pauvres créatures");
+Q("m",2,"Qui a chanté « Flowers », un des plus gros tubes de 2023 ?","Miley Cyrus","Dua Lipa","Rihanna","Shakira");
 Q("a",2,"Quel petit jeu de mots quotidien le New York Times a-t-il racheté en 2022 ?","Wordle","Motus","Semantix","Sutom");
 Q("a",2,"Quelle console Nintendo est sortie en juin 2025 ?","La Switch 2","La Wii 2","La Switch Pro","La Game Boy X");
 Q("a",2,"Quel youtubeur organise le GP Explorer, une course de Formule 4 ?","Squeezie","Cyprien","Norman","Mister V");
-Q("a",2,"Quelles villes ont accueilli les JO d’hiver 2026 ?","Milan et Cortina d’Ampezzo","Turin et Sestrières","Innsbruck et Salzbourg","Annecy et Chamonix");
+Q("sp",2,"Quelles villes ont accueilli les JO d’hiver 2026 ?","Milan et Cortina d’Ampezzo","Turin et Sestrières","Innsbruck et Salzbourg","Annecy et Chamonix");
 Q("a",3,"Quel streamer a lancé le Z Event, le marathon caritatif français ?","ZeratoR","Squeezie","Gotaga","Kameto");
-Q("a",3,"Quel artiste a assuré le show de la mi-temps du Super Bowl 2025 ?","Kendrick Lamar","Rihanna","Usher","The Weeknd");
-Q("a",3,"Où auront lieu les JO d’hiver 2030 ?","Dans les Alpes françaises","À Salt Lake City","À Stockholm","À Sapporo");
-V("a",1,"La cérémonie d’ouverture des JO de Paris 2024 s’est déroulée sur la Seine.",true);
+Q("m",3,"Quel artiste a assuré le show de la mi-temps du Super Bowl 2025 ?","Kendrick Lamar","Rihanna","Usher","The Weeknd");
+Q("sp",3,"Où auront lieu les JO d’hiver 2030 ?","Dans les Alpes françaises","À Salt Lake City","À Stockholm","À Sapporo");
+V("sp",1,"La cérémonie d’ouverture des JO de Paris 2024 s’est déroulée sur la Seine.",true);
 V("a",1,"Le premier iPhone est sorti en 2010.",false);
-V("a",1,"Squid Game est une série japonaise.",false);
+V("c",1,"Squid Game est une série japonaise.",false);
 V("a",1,"ChatGPT a été lancé par Google.",false);
 V("a",1,"Notre-Dame de Paris a rouvert ses portes en 2024.",true);
 V("a",1,"Instagram appartient au groupe Meta.",true);
-V("a",1,"Taylor Swift est canadienne.",false);
+V("m",1,"Taylor Swift est canadienne.",false);
 V("a",2,"Elon Musk a racheté Twitter en 2022.",true);
-V("a",2,"Daft Punk est un duo britannique.",false);
+V("m",2,"Daft Punk est un duo britannique.",false);
 V("a",2,"La Finlande a rejoint l’OTAN en 2023.",true);
 V("a",2,"Netflix a été fondé avant YouTube.",true);
-V("a",2,"Barbie et Oppenheimer sont sortis le même jour aux États-Unis.",true);
-V("a",2,"La Coupe du monde 2022 s’est jouée en novembre et décembre.",true);
+V("c",2,"Barbie et Oppenheimer sont sortis le même jour aux États-Unis.",true);
+V("sp",2,"La Coupe du monde 2022 s’est jouée en novembre et décembre.",true);
 V("a",2,"Pokémon Go a été développé par le studio Niantic.",true);
 V("a",2,"L’iPhone 15 a encore un port Lightning.",false);
 V("a",2,"Le télescope James Webb a été lancé en 2021.",true);
-V("a",2,"La série « Lupin » avec Omar Sy est une production Netflix.",true);
+V("c",2,"La série « Lupin » avec Omar Sy est une production Netflix.",true);
 V("a",2,"Le référendum sur le Brexit a eu lieu en 2016.",true);
 V("a",3,"Le pape François est mort en 2025.",true);
 V("a",3,"La chaîne YouTube de Squeezie a été créée après 2015.",false);
 
 // ───────── SPORT & DIVERS (suite) ─────────
 Q("sp",1,"Combien de temps dure un match de foot, hors prolongations ?","90 minutes","80 minutes","100 minutes","60 minutes");
-Q("s",1,"De quel pays vient le judo ?","Le Japon","La Chine","La Corée","La Thaïlande");
+Q("sp",1,"De quel pays vient le judo ?","Le Japon","La Chine","La Corée","La Thaïlande");
 Q("sp",1,"Quel tournoi de tennis se joue sur gazon, à Londres ?","Wimbledon","L’US Open","Roland-Garros","L’Open d’Australie");
 Q("s",1,"Quelle est la plus grande planète du Système solaire ?","Jupiter","Saturne","Neptune","La Terre");
 Q("sp",1,"Combien de joueurs une équipe de basket aligne-t-elle sur le terrain ?","5","6","7","4");
@@ -634,49 +636,49 @@ E("g",2,"Combien d’habitants compte la ville de Paris (sans la banlieue) ?",2.
 F("g",2,"Classe du plus grand au plus petit",[["La Russie","≈ 17,1 M km²"],["Le Canada","≈ 10 M km²"],["Le Brésil","≈ 8,5 M km²"],["L’Australie","≈ 7,7 M km²"]]);
 
 // ───────── ACTU & CULTURE (lot 3) ─────────
-Q("a",1,"Quelle série suit des enfants de Hawkins face au « Monde à l’envers » ?","Stranger Things","Dark","Riverdale","The OA");
-Q("a",1,"Quel acteur joue Assane Diop dans la série « Lupin » ?","Omar Sy","Vincent Cassel","Jean Dujardin","Pierre Niney");
+Q("c",1,"Quelle série suit des enfants de Hawkins face au « Monde à l’envers » ?","Stranger Things","Dark","Riverdale","The OA");
+Q("c",1,"Quel acteur joue Assane Diop dans la série « Lupin » ?","Omar Sy","Vincent Cassel","Jean Dujardin","Pierre Niney");
 Q("a",1,"Quel jeu de survie en ligne d’Epic Games a explosé en 2018 ?","Fortnite","PUBG","Apex Legends","Warzone");
 Q("a",1,"Qui a fondé l’entreprise spatiale SpaceX ?","Elon Musk","Jeff Bezos","Richard Branson","Mark Zuckerberg");
-Q("a",1,"Quel film Disney de 2013 contient la chanson « Libérée, délivrée » ?","La Reine des neiges","Raiponce","Vaiana","Encanto");
+Q("c",1,"Quel film Disney de 2013 contient la chanson « Libérée, délivrée » ?","La Reine des neiges","Raiponce","Vaiana","Encanto");
 Q("a",1,"Quelle application de rencontre a rendu célèbre le « swipe » ?","Tinder","Meetic","Bumble","Happn");
 Q("a",1,"Quelle émission de M6 fait concourir des pâtissiers amateurs ?","Le Meilleur Pâtissier","Top Chef","MasterChef","Cauchemar en cuisine");
-Q("a",1,"Qui chante « Bad Guy », sorti en 2019 ?","Billie Eilish","Ariana Grande","Lorde","Olivia Rodrigo");
-Q("a",1,"Quel film de 2011 avec Omar Sy et François Cluzet a fait près de 20 millions d’entrées ?","Intouchables","Bienvenue chez les Ch’tis","Qu’est-ce qu’on a fait au Bon Dieu ?","La Famille Bélier");
+Q("m",1,"Qui chante « Bad Guy », sorti en 2019 ?","Billie Eilish","Ariana Grande","Lorde","Olivia Rodrigo");
+Q("c",1,"Quel film de 2011 avec Omar Sy et François Cluzet a fait près de 20 millions d’entrées ?","Intouchables","Bienvenue chez les Ch’tis","Qu’est-ce qu’on a fait au Bon Dieu ?","La Famille Bélier");
 Q("a",1,"Quel jeu Nintendo, avec des îles et des villageois, a cartonné pendant le confinement ?","Animal Crossing","Mario Kart","Zelda","Pokémon Épée");
-Q("a",1,"Quelle ville a accueilli les JO d’été 2016 ?","Rio de Janeiro","Tokyo","Londres","Pékin");
-Q("a",2,"Qui chante « Tout oublier » avec Angèle, en 2018 ?","Roméo Elvis","Orelsan","Stromae","Damso");
-Q("a",2,"Quel chanteur belge a sorti l’album « Multitude » en 2022 ?","Stromae","Angèle","Damso","Roméo Elvis");
+Q("sp",1,"Quelle ville a accueilli les JO d’été 2016 ?","Rio de Janeiro","Tokyo","Londres","Pékin");
+Q("m",2,"Qui chante « Tout oublier » avec Angèle, en 2018 ?","Roméo Elvis","Orelsan","Stromae","Damso");
+Q("m",2,"Quel chanteur belge a sorti l’album « Multitude » en 2022 ?","Stromae","Angèle","Damso","Roméo Elvis");
 Q("a",2,"Quel réseau social a inventé les « stories », en 2013 ?","Snapchat","Instagram","Facebook","TikTok");
-Q("a",2,"Quel film de Justine Triet a remporté la Palme d’or 2023 ?","Anatomie d’une chute","Titane","Les Misérables","Saint Omer");
-Q("a",2,"Quelle chanteuse a fini 2ᵉ à l’Eurovision 2021 pour la France avec « Voilà » ?","Barbara Pravi","La Zarra","Amir","Slimane");
-Q("a",2,"Quel groupe italien a gagné l’Eurovision 2021 ?","Måneskin","Il Volo","Mahmood","Pinguini Tattici Nucleari");
+Q("c",2,"Quel film de Justine Triet a remporté la Palme d’or 2023 ?","Anatomie d’une chute","Titane","Les Misérables","Saint Omer");
+Q("m",2,"Quelle chanteuse a fini 2ᵉ à l’Eurovision 2021 pour la France avec « Voilà » ?","Barbara Pravi","La Zarra","Amir","Slimane");
+Q("m",2,"Quel groupe italien a gagné l’Eurovision 2021 ?","Måneskin","Il Volo","Mahmood","Pinguini Tattici Nucleari");
 Q("a",2,"Quelle plateforme de streaming en direct appartient à Amazon ?","Twitch","YouTube","Kick","Dailymotion");
 Q("a",2,"Comment s’appelle le casque de réalité mixte d’Apple, sorti en 2024 ?","Vision Pro","Quest Pro","iGlass","Reality One");
 Q("a",2,"Quelle duchesse a quitté la famille royale britannique avec le prince Harry, en 2020 ?","Meghan Markle","Kate Middleton","Eugenie d’York","Camilla Parker Bowles");
-Q("a",2,"Quel film Marvel de 2019 a battu le record mondial du box-office à sa sortie ?","Avengers : Endgame","Avengers : Infinity War","Black Panther","Spider-Man : No Way Home");
+Q("c",2,"Quel film Marvel de 2019 a battu le record mondial du box-office à sa sortie ?","Avengers : Endgame","Avengers : Infinity War","Black Panther","Spider-Man : No Way Home");
 Q("a",2,"Quel youtubeur a passé la barre des 300 millions d’abonnés en 2024 ?","MrBeast","PewDiePie","Squeezie","Markiplier");
-Q("a",2,"Quelle chanteuse a sorti le tube « Espresso » en 2024 ?","Sabrina Carpenter","Olivia Rodrigo","Billie Eilish","Ariana Grande");
+Q("m",2,"Quelle chanteuse a sorti le tube « Espresso » en 2024 ?","Sabrina Carpenter","Olivia Rodrigo","Billie Eilish","Ariana Grande");
 Q("a",2,"En quelle année est sortie la première Apple Watch ?","2015","2013","2017","2012");
-Q("a",3,"Quelle réalisatrice a reçu la Palme d’or 2021 pour « Titane » ?","Julia Ducournau","Justine Triet","Céline Sciamma","Alice Diop");
-Q("a",3,"Qui présentait la première saison de « LOL : qui rit, sort ! », en 2021 ?","Philippe Lacheau","Kev Adams","Jamel Debbouze","Gad Elmaleh");
+Q("c",3,"Quelle réalisatrice a reçu la Palme d’or 2021 pour « Titane » ?","Julia Ducournau","Justine Triet","Céline Sciamma","Alice Diop");
+Q("c",3,"Qui présentait la première saison de « LOL : qui rit, sort ! », en 2021 ?","Philippe Lacheau","Kev Adams","Jamel Debbouze","Gad Elmaleh");
 Q("a",3,"Quel smartphone pliant de Samsung a lancé la mode en 2019 ?","Le Galaxy Fold","Le Galaxy Note","Le Galaxy S10","Le Galaxy Flip");
 Q("a",3,"Quel rover de la NASA s’est posé sur Mars en 2012 ?","Curiosity","Opportunity","Spirit","Sojourner");
 Q("a",3,"Quel pays a accueilli la COP28, en 2023 ?","Les Émirats arabes unis","L’Égypte","L’Azerbaïdjan","Le Brésil");
-V("a",1,"Les JO de Tokyo 2020 ont eu lieu en 2021.",true);
+V("sp",1,"Les JO de Tokyo 2020 ont eu lieu en 2021.",true);
 V("a",1,"WhatsApp appartient au groupe Meta.",true);
-V("a",1,"Stromae est français.",false);
-V("a",1,"La série « Emily in Paris » se passe à Lyon.",false);
-V("a",2,"La série Game of Thrones s’est terminée en 2019.",true);
+V("m",1,"Stromae est français.",false);
+V("c",1,"La série « Emily in Paris » se passe à Lyon.",false);
+V("c",2,"La série Game of Thrones s’est terminée en 2019.",true);
 V("a",2,"La 5G a été lancée en France en 2020.",true);
-V("a",2,"« Avatar : la voie de l’eau » est sorti en 2022.",true);
-V("a",2,"Angèle est la sœur de Roméo Elvis.",true);
+V("c",2,"« Avatar : la voie de l’eau » est sorti en 2022.",true);
+V("m",2,"Angèle est la sœur de Roméo Elvis.",true);
 V("a",2,"Le bitcoin a été créé avant 2010.",true);
 V("a",3,"Le jeu Wordle a été inventé par le New York Times.",false);
 E("a",2,"En quelle année Facebook a-t-il été créé ?",2004,1);
 E("a",2,"En quelle année YouTube a-t-il été créé ?",2005,1);
 E("a",2,"En quelle année est sortie la version complète de Minecraft ?",2011,1);
-E("a",3,"Combien d’entrées a fait « Intouchables » au cinéma en France ?",19,2,"millions");
+E("c",3,"Combien d’entrées a fait « Intouchables » au cinéma en France ?",19,2,"millions");
 F("a",2,"Remets dans l’ordre chronologique",[["La création de Facebook","2004"],["La création de YouTube","2005"],["Le premier iPhone","2007"],["Le lancement d’Instagram","2010"]]);
 
 // ───────── SPORT & DIVERS (lot 3) ─────────
@@ -722,7 +724,7 @@ V("sp",3,"On a déjà joué au golf sur la Lune.",true);
 V("n",3,"L’escargot a des dents.",true);
 E("sp",1,"Combien de joueurs sont sur le terrain pendant un match de foot, en tout ?",22,1,"joueurs");
 E("sp",2,"En quelle année ont eu lieu les premiers Jeux olympiques modernes ?",1896,4);
-E("sp",2,"Combien d’équipes participent à la Coupe du monde de football 2026 ?",48,4,"équipes");
+E("sp",2,"Combien d’équipes ont joué la Coupe du monde de football 2026 ?",48,4,"équipes");
 E("n",3,"Quelle vitesse maximale un guépard peut-il atteindre ?",110,15,"km/h");
 F("sp",3,"Remets dans l’ordre chronologique",[["Les premiers JO modernes","1896"],["Le premier Tour de France","1903"],["La première Coupe du monde de foot","1930"],["Le premier Super Bowl","1967"]]);
 
@@ -809,7 +811,6 @@ Q("c",3,"Quel duo a réalisé « Intouchables » ?","Olivier Nakache et Éric To
 Q("c",3,"À quelle époque se passe « La Chronique des Bridgerton » ?","Au début du XIXᵉ siècle","Au Moyen Âge","Dans les années 1920","À la Renaissance");
 Q("c",3,"Quel acteur de « Fast & Furious » est mort en 2013 ?","Paul Walker","Vin Diesel","Dwayne Johnson","Jason Statham");
 Q("c",3,"Quel est le prénom du personnage joué par Omar Sy dans « Intouchables » ?","Driss","Philippe","Assane","Samba");
-Q("c",3,"Quel film de 2019 de Bong Joon-ho suit une famille pauvre qui s’infiltre chez des riches ?","Parasite","Burning","Old Boy","Memories of Murder");
 V("c",1,"« Titanic » est sorti avant l’an 2000.",true);
 V("c",1,"Gollum apparaît dans « Harry Potter ».",false);
 V("c",1,"« Le Roi lion » se passe en Afrique.",true);
@@ -933,7 +934,7 @@ Q("sp",3,"Quel pays a gagné le plus de Coupes du monde de rugby ?","L’Afrique
 Q("sp",3,"Dans quel pays se trouve le circuit de F1 de Spa-Francorchamps ?","La Belgique","La France","Le Luxembourg","Les Pays-Bas");
 Q("sp",3,"Quel judoka français a remporté trois titres olympiques individuels ?","Teddy Riner","David Douillet","Djamel Bouras","Frédéric Demontfaucon");
 Q("sp",3,"Quel biathlète français a gagné 7 gros globes de cristal d’affilée ?","Martin Fourcade","Quentin Fillon Maillet","Raphaël Poirée","Simon Desthieux");
-V("sp",1,"Au handball, on peut toucher le ballon avec les pieds.",false);
+V("sp",1,"Au handball, un joueur de champ a le droit de jouer le ballon au pied.",false);
 V("sp",1,"La Coupe du monde de football a lieu tous les quatre ans.",true);
 V("sp",2,"Le mot « marathon » vient d’une ville grecque.",true);
 V("sp",2,"Au golf, le « par » est le nombre de coups prévu pour un trou.",true);
@@ -1019,6 +1020,68 @@ V("s",2,"Un ORL soigne les yeux.",false);
 V("s",2,"Un ébéniste travaille le marbre.",false);
 V("s",3,"Un ichtyologue étudie les poissons.",true);
 
+// Mondial 2026
+Q("sp",1,"Quel pays a remporté la Coupe du monde de football 2026 ?","L’Espagne","L’Argentine","La France","L’Angleterre");
+Q("sp",2,"Qui a fini meilleur buteur de la Coupe du monde 2026 ?","Kylian Mbappé","Lionel Messi","Lamine Yamal","Harry Kane");
+Q("sp",3,"Qui a marqué le but de la victoire en finale de la Coupe du monde 2026 ?","Ferran Torres","Lamine Yamal","Dani Olmo","Pedri");
+
+// ───────── LOT 6 : surtout du difficile ─────────
+Q("c",3,"Qui a réalisé « Psychose » ?","Alfred Hitchcock","Stanley Kubrick","Orson Welles","Billy Wilder");
+Q("c",3,"Qui a réalisé « Shining » ?","Stanley Kubrick","Alfred Hitchcock","John Carpenter","Brian De Palma");
+Q("c",3,"Quel film a reçu la Palme d’or en 1994 ?","Pulp Fiction","La Leçon de piano","Forrest Gump","Underground");
+Q("c",3,"Qui a composé la musique de « Star Wars » ?","John Williams","Hans Zimmer","Ennio Morricone","Danny Elfman");
+Q("c",3,"Quel acteur a reçu l’Oscar pour « Le Pianiste » ?","Adrien Brody","Daniel Day-Lewis","Edward Norton","Jude Law");
+Q("c",3,"Comment s’appelle le restaurant de poulet de Gus Fring dans « Breaking Bad » ?","Los Pollos Hermanos","El Pollo Dorado","La Casa del Pollo","Pollo Rico");
+Q("c",3,"Quelle est la devise des Stark dans « Game of Thrones » ?","L’hiver vient","Feu et sang","Nous ne semons pas","Plus haut que l’honneur");
+Q("c",3,"Quel film français a gagné l’Oscar du meilleur film en 2012 ?","The Artist","Amour","La Môme","Intouchables");
+Q("c",2,"Quelle actrice française a reçu l’Oscar pour « La Môme » ?","Marion Cotillard","Audrey Tautou","Juliette Binoche","Léa Seydoux");
+Q("c",2,"Dans quel pays a été tournée la trilogie « Le Seigneur des anneaux » ?","La Nouvelle-Zélande","L’Irlande","L’Islande","L’Écosse");
+Q("c",2,"Dans « Matrix », quelle pilule Neo choisit-il ?","La rouge","La bleue","La verte","La blanche");
+V("c",3,"La série « Friends » était tournée à New York.",false);
+V("c",3,"Sean Connery a été le premier James Bond au cinéma.",true);
+E("c",3,"En quelle année est sorti le premier film Harry Potter ?",2001,1);
+Q("m",3,"Avec quelle chanson ABBA a-t-il gagné l’Eurovision en 1974 ?","Waterloo","Dancing Queen","Mamma Mia","Fernando");
+Q("m",3,"Quelle chanteuse a gagné l’Eurovision 1988 pour la Suisse ?","Céline Dion","Lara Fabian","Isabelle Boulay","Patricia Kaas");
+Q("m",3,"De quelle chanson française « My Way » est-elle l’adaptation ?","Comme d’habitude","Et maintenant","Ne me quitte pas","La Bohème");
+Q("m",3,"Quel est le vrai prénom de Stromae ?","Paul","Luc","Simon","Marc");
+Q("m",3,"Qui a composé l’opéra « Carmen » ?","Georges Bizet","Giuseppe Verdi","Giacomo Puccini","Claude Debussy");
+Q("m",3,"Qui a composé le « Boléro » ?","Maurice Ravel","Claude Debussy","Erik Satie","Hector Berlioz");
+Q("m",3,"Quel groupe a sorti l’album « The Dark Side of the Moon » ?","Pink Floyd","Led Zeppelin","Deep Purple","Genesis");
+Q("m",2,"Quelle chanteuse britannique est morte à 27 ans, en 2011 ?","Amy Winehouse","Whitney Houston","Duffy","Dusty Springfield");
+Q("m",2,"Quel groupe chante « Wonderwall » ?","Oasis","Blur","Coldplay","Radiohead");
+Q("m",2,"Quel groupe chante « Smells Like Teen Spirit » ?","Nirvana","Pearl Jam","Green Day","Foo Fighters");
+Q("m",2,"De quel pays vient le groupe ABBA ?","La Suède","La Norvège","Le Danemark","Les Pays-Bas");
+V("m",3,"Elvis Presley n’a jamais donné de concert en Europe.",true);
+V("m",3,"Beethoven a composé neuf symphonies.",true);
+V("m",3,"Freddie Mercury est né à Zanzibar.",true);
+V("m",3,"« La Marseillaise » a été composée à Marseille.",false);
+E("m",3,"Combien de cordes a une harpe de concert ?",47,5,"cordes");
+Q("n",3,"Combien de poches a l’estomac d’une vache ?","4","2","3","6");
+Q("n",3,"Comment s’appelle la femelle du lièvre ?","La hase","La laie","La biche","La lapine");
+Q("n",3,"Quel animal a des empreintes digitales très proches des nôtres ?","Le koala","Le raton laveur","Le panda","La loutre");
+Q("n",2,"Comment s’appelle le cri du cerf ?","Le brame","Le barrissement","Le glapissement","Le feulement");
+Q("n",2,"Quel animal barrit ?","L’éléphant","Le chameau","Le buffle","L’âne");
+V("n",3,"Le sang de la pieuvre est bleu.",true);
+V("n",3,"L’ours polaire a la peau noire sous ses poils.",true);
+V("n",3,"Les étoiles de mer ont un cerveau.",false);
+V("n",2,"Toucher un crapaud donne des verrues.",false);
+E("n",3,"Combien de dents a un chien adulte ?",42,4,"dents");
+Q("s",3,"Quel est le symbole chimique du potassium ?","K","P","Po","Pt");
+Q("s",3,"Quelle planète tourne presque couchée sur le côté ?","Uranus","Neptune","Saturne","Mars");
+Q("s",3,"Quel organe fabrique l’insuline ?","Le pancréas","Le foie","La rate","Les reins");
+Q("s",3,"Quelle est la plus grande lune de Saturne ?","Titan","Europe","Ganymède","Triton");
+Q("s",3,"Combien de chromosomes compte une cellule humaine classique ?","46","23","48","44");
+Q("s",3,"Qui a écrit « Don Quichotte » ?","Miguel de Cervantès","Gabriel García Márquez","Federico García Lorca","Dante");
+Q("s",3,"Dans quel musée peut-on voir « La Naissance de Vénus » de Botticelli ?","Les Offices, à Florence","Le Louvre, à Paris","Le Prado, à Madrid","Les musées du Vatican");
+Q("s",3,"Qu’étudie un héraldiste ?","Les blasons","Les héros antiques","Les écritures anciennes","Les monnaies");
+Q("s",2,"Que collectionne un philatéliste ?","Des timbres","Des pièces","Des cartes postales","Des vinyles");
+Q("s",2,"Qu’explore un spéléologue ?","Des grottes","Des épaves","Des volcans","Des forêts");
+Q("s",2,"Qui a peint « Guernica » ?","Pablo Picasso","Salvador Dalí","Joan Miró","Francisco de Goya");
+Q("s",2,"Qui a écrit « L’Étranger » ?","Albert Camus","Jean-Paul Sartre","André Malraux","Boris Vian");
+V("s",3,"Sur Vénus, un jour dure plus longtemps qu’une année.",true);
+V("s",3,"En haute montagne, l’eau bout à moins de 100 °C.",true);
+V("s",2,"La foudre ne tombe jamais deux fois au même endroit.",false);
+
 // identifiants stables
 for (const q of L) { let h = 0; for (const ch of q.q + (q.c ? q.c[0] : q.items ? q.items[0][0] : q.v)) h = (h * 31 + ch.charCodeAt(0)) | 0; q.id = (h >>> 0).toString(36); }
 return L;
@@ -1040,7 +1103,7 @@ const THEMES = {
 const YELLOW = "#FFD84D", CREAM = "#FFF6EC", INK = "#161616";
 const LEVELS = ["Trou noir", "Huître", "Poisson rouge", "Cerveau en veille", "Petit flottement", "Dans la moyenne", "Ça cogite", "Ça cogite fort", "Lumière allumée", "Premier de la classe", "Encyclopédie sur pattes"];
 const MAX = 10;
-const DUREES = { courte: { label: "Courte", start: 5, hint: "≈ 10 min" }, moyenne: { label: "Moyenne", start: 7, hint: "≈ 20 min" }, longue: { label: "Longue", start: 10, hint: "≈ 30 min" } };
+const DUREES = { courte: { label: "Courte", start: 5, pull: 14, hint: "≈ 10 min" }, moyenne: { label: "Moyenne", start: 7, pull: 28, hint: "≈ 20 min" }, longue: { label: "Longue", start: 10, pull: 42, hint: "≈ 30 min" } };
 const MISES = {
   1: { label: "Facile", win: 0, lose: -1, txt: "Juste : rien · Erreur : −1" },
   2: { label: "Moyenne", win: 1, lose: -1, txt: "Juste : +1 · Erreur : −1" },
@@ -1086,7 +1149,7 @@ let timer = null;
 function render(html, bg = YELLOW) {
   clearTimer();
   setBg(bg);
-  $app.innerHTML = html;
+  $app.innerHTML = html.replace(/>[^<]+/g, (x) => x.replace(/« /g, "«\u00a0").replace(/ ([»?!:;])/g, "\u00a0$1"));
   $app.classList.remove("enter"); void $app.offsetWidth; $app.classList.add("enter");
   window.scrollTo(0, 0);
   requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll("[data-to]").forEach((el) => { el.style.width = el.dataset.to; })));
@@ -1135,21 +1198,29 @@ function flagSvg(spec) {
 }
 
 // ───────── Questions ─────────
-function pick(theme, d, types) {
-  const order = [d, d === 1 ? 2 : d - 1, d === 3 ? 2 : d + 1, 1, 2, 3];
-  for (let pass = 0; pass < 2; pass++) {
-    for (const dd of order) {
-      const pool = QUESTIONS.filter((q) => (!theme || q.t === theme) && q.d === dd && types.includes(q.type) && !seen.has(q.id));
-      if (pool.length) { const q = rand(pool); seen.add(q.id); saveSeen(); return q; }
-    }
-    QUESTIONS.filter((q) => (!theme || q.t === theme) && types.includes(q.type)).forEach((q) => seen.delete(q.id));
+const allowed = () => (G && G.themes) || Object.keys(THEMES);
+function draw(pool) {
+  let from = pool.filter((q) => !seen.has(q.id));
+  if (!from.length) { // tout a été vu : on ressort les plus anciennes
+    const age = new Map([...seen].map((id, i) => [id, i]));
+    from = pool.slice().sort((a, b) => age.get(a.id) - age.get(b.id)).slice(0, Math.ceil(pool.length / 3));
   }
-  return rand(QUESTIONS);
+  const types = [...new Set(from.map((q) => q.type))], type = rand(types.flatMap((ty) => Array(WEIGHTS[ty]).fill(ty)));
+  const q = rand(from.filter((x) => x.type === type));
+  seen.delete(q.id); seen.add(q.id); saveSeen();
+  return q;
 }
-function pickType(theme) {
-  const avail = Object.keys(WEIGHTS).filter((ty) => QUESTIONS.some((q) => q.t === theme && q.type === ty));
-  const bag = avail.flatMap((ty) => Array(WEIGHTS[ty]).fill(ty));
-  return rand(bag);
+const pickMise = (theme, d) => draw(QUESTIONS.filter((q) => q.t === theme && q.d === d));
+const pickEvent = (types, d) => draw(QUESTIONS.filter((q) => allowed().includes(q.t) && types.includes(q.type) && (!d || q.d === d)));
+// Tous les thèmes passent avant qu’un thème revienne ; ceux qui ont encore du neuf aux trois niveaux passent d’abord
+const stocked = (t) => [1, 2, 3].every((d) => QUESTIONS.some((q) => q.t === t && q.d === d && !seen.has(q.id)));
+function nextTheme() {
+  let bag = (G.bag || []).filter((t) => allowed().includes(t));
+  if (!bag.some(stocked)) { const rest = shuffle(allowed().filter((t) => !bag.includes(t) && t !== G.lastT)); bag = bag.concat(rest); }
+  if (!bag.length) bag = shuffle(allowed());
+  const t = bag.find(stocked) || bag[0];
+  G.bag = bag.filter((x) => x !== t); G.lastT = t;
+  return t;
 }
 function answerHtml(q) {
   if (q.type === "qcm" || q.type === "flag") return esc(q.c[0]);
@@ -1213,11 +1284,11 @@ function ask(q, opts, done) {
 
 // ───────── Palmarès ─────────
 const keyOf = (name) => name.trim().toLowerCase();
-function savePalmares(loser) {
+function savePalmares() {
   const pal = store.get("palmares", {}), top = Math.max(...G.players.map((p) => p.lvl));
   G.players.forEach((p) => {
     const k = keyOf(p.name), r = pal[k] || { name: p.name, games: 0, wins: 0, falls: 0, best: 0, ok: 0, n: 0 };
-    r.name = p.name; r.games++; if (p.lvl === top) r.wins++; if (p === loser) r.falls++;
+    r.name = p.name; r.games++; if (p.lvl === top) r.wins++; if (p.lvl <= 0) r.falls++;
     r.best = Math.max(r.best, p.st.best); r.ok += p.st.ok; r.n += p.st.n;
     pal[k] = r;
   });
@@ -1238,7 +1309,7 @@ actions.palreset = () => render(`<h1 class="title">Effacer le palmarès ?</h1><p
 actions.palresetok = () => { store.set("palmares", {}); actions.palmares(); };
 
 // ───────── Accueil ─────────
-let G = null;
+let G = null, updateReady = false;
 const settings = Object.assign({ names: ["Lola", "Martin"], duree: "courte", themes: Object.keys(THEMES), mode: "solo", impNames: null, impHint: true }, store.get("settings", {}));
 settings.themes = settings.themes.filter((t) => THEMES[t]);
 if (settings.themes.length < 2) settings.themes = Object.keys(THEMES);
@@ -1257,7 +1328,7 @@ const redraw = (key) => (key === "imp" ? impSetup() : home());
 function home() {
   const teams = settings.mode === "equipes", saved = store.get("game", null);
   render(`<div class="col6 top"><span class="label">Le quiz où il ne faut pas tomber</span><h1 class="title">Trou Noir</h1></div>
-  ${saved ? `<button class="btn dark big" data-act="resume">Reprendre la partie<span class="small sub">${saved.players.map((p) => esc(p.name)).join(", ")}</span></button>` : ""}
+  ${updateReady ? `<button class="btn slim" data-act="reload">Nouvelle version prête : recharger</button>` : ""}
   <div class="card col12"><div class="seg two">
     <button class="btn seg-b ${!teams ? "on" : ""}" data-act="mode" data-arg="solo">Chacun pour soi</button>
     <button class="btn seg-b ${teams ? "on" : ""}" data-act="mode" data-arg="equipes">En équipes</button></div>
@@ -1271,9 +1342,10 @@ function home() {
   <div class="card col12"><span class="label">Durée</span><div class="seg">
     ${Object.entries(DUREES).map(([k, v]) => `<button class="btn seg-b ${settings.duree === k ? "on" : ""}" data-act="duree" data-arg="${k}"><span>${v.label}</span><span class="small">${v.hint}</span></button>`).join("")}
   </div></div>
-  <button class="btn ${saved ? "" : "dark "}big" data-act="start">${saved ? "Nouvelle partie" : "Lancer la partie"}</button>
+  ${saved ? `<button class="btn" data-act="start">Nouvelle partie</button>` : ""}
   <div class="grid2 small-btns"><button class="btn" data-act="solo">Jouer en solo</button><button class="btn" data-act="imp">L’Imposteur</button></div>
-  <div class="row center g10"><button class="link" data-act="palmares">Palmarès</button><button class="link" data-act="rules">Les règles</button></div>`);
+  <div class="row center g10"><button class="link" data-act="palmares">Palmarès</button><button class="link" data-act="rules">Les règles</button></div>
+  <div class="dock">${saved ? `<button class="btn dark big" data-act="resume">Reprendre la partie<span class="small sub">${saved.players.map((p) => esc(p.name)).join(", ")}</span></button>` : `<button class="btn dark big" data-act="start">Lancer la partie</button>`}</div>`);
 }
 const readNames = () => readList("name", settings.names);
 actions.add = (key) => { const l = listOf(key); readList(key, l); l.push(""); redraw(key); const last = document.querySelector(`[data-${key}="${l.length - 1}"]`); last && last.focus(); };
@@ -1293,7 +1365,7 @@ actions.start = () => {
   settings.names = settings.names.map((n, i) => n || (settings.mode === "equipes" ? `Équipe ${i + 1}` : `Joueur ${i + 1}`));
   saveSettings();
   const start = DUREES[settings.duree].start;
-  G = { mode: settings.mode, themes: settings.themes.slice(), players: settings.names.map((name) => ({ name, lvl: start, shown: start, shield: false, j5050: 1, jpass: 1, st: { th: {}, streak: 0, best: 0, hard: 0, easy: 0, turns: 0, ok: 0, n: 0 } })), cur: 0, turns: 0 };
+  G = { mode: settings.mode, duree: settings.duree, themes: settings.themes.slice(), players: settings.names.map((name) => ({ name, lvl: start, shown: start, shield: false, j5050: 1, jpass: 1, st: { th: {}, streak: 0, best: 0, hard: 0, easy: 0, turns: 0, ok: 0, n: 0 } })), cur: 0, turns: 0 };
   passScreen();
 };
 actions.home = () => home();
@@ -1307,6 +1379,7 @@ actions.rules = () => {
     <p><b>Jokers :</b> chaque joueur a un 50/50 et un « Passer » par partie.</p>
     <p><b>Les événements</b> tombent au hasard : Vol, Duel, Bouclier, Tour de table.</p>
     <p><b>Fin :</b> dès que quelqu’un touche le fond. Le plus haut gagne.</p>
+    <p><b>Le Trou noir grossit :</b> si la partie dure, il aspire tout le monde d’un cran à chaque tour.</p>
     <p><b>Mort subite :</b> si tout le monde est à 1 cran du fond, même question pour tous. Qui se trompe tombe.</p>
     <p><b>Partie interrompue ?</b> Elle est gardée : rouvre le jeu et touche « Reprendre la partie ».</p>
   </div>
@@ -1337,7 +1410,7 @@ function passScreen() {
   <button class="link" data-act="quit">Arrêter</button>`);
   render(`<span class="label">${G.mode === "equipes" ? "Au tour de l’équipe" : "Passe le téléphone à"}</span><h1 class="title">${esc(p.name)}</h1>
   <p class="lead">QI ${qi(p.lvl)} · ${LEVELS[p.lvl]}</p>
-  <div class="row g10 wrap">${p.shield ? `<span class="pill">Bouclier actif</span>` : ""}<span class="pill">${jokerLine(p)}</span></div>
+  <div class="row g10 wrap">${p.shield ? `<span class="pill">Bouclier actif</span>` : ""}<span class="pill">${jokerLine(p)}</span>${G.justPulled && G.cur === 0 ? `<span class="pill dark">Aspirés : −1 cran</span>` : ""}</div>
   ${ladder(G.cur)}<div class="grow"></div>
   <button class="btn dark big" data-act="go">C’est moi, on y va</button>
   <button class="link" data-act="quit">Arrêter la partie</button>`);
@@ -1352,7 +1425,7 @@ actions.go = () => {
 };
 
 function themeScreen(ctx) {
-  const t = rand(G.themes || Object.keys(THEMES)), th = THEMES[t], p = P();
+  const t = nextTheme(), th = THEMES[t], p = P();
   G.turn = { t, ...ctx };
   render(`<div class="row between"><span class="pill dark">À toi, ${esc(p.name)}</span>${p.shield ? `<span class="pill">Bouclier actif</span>` : ""}</div>
   <div class="col6"><span class="label">Le thème</span><h1 class="title">${th.name}</h1></div>
@@ -1363,7 +1436,7 @@ function themeScreen(ctx) {
 }
 actions.mise = (d) => {
   d = +d; G.turn.d = d;
-  const q = pick(G.turn.t, d, [pickType(G.turn.t)]);
+  const q = pickMise(G.turn.t, d);
   G.turn.q = q;
   ask(q, { who: "À toi, " + P().name, badge: `Mise ${MISES[d].label.toLowerCase()}`, player: P() }, (ok, val) => (ok === "pass" ? passed(q) : resolveTurn(ok, val)));
 };
@@ -1414,11 +1487,25 @@ function resultScreen(title, q, lines, extra = "") {
 }
 actions.next = () => {
   const down = G.players.find((p) => p.lvl <= 0);
-  if (down) return fall(down, () => (G.solo ? (store.set("game", null), soloOver(down)) : gameOver(down)));
+  if (down) return fall(down, () => (G.solo ? (store.set("game", null), soloOver(down)) : gameOver()));
   if (!G.solo && G.players.length > 1 && G.players.every((p) => p.lvl === 1)) return suddenDeath();
   G.cur = (G.cur + 1) % G.players.length; G.turns++;
+  if (G.duree && G.cur === 0 && G.turns >= DUREES[G.duree].pull) return pull();
   passScreen();
 };
+// Passé un certain nombre de questions, le Trou noir aspire tout le monde d’un cran à chaque tour (sans jamais faire tomber)
+function pull() {
+  G.players.forEach((p) => { p.lvl = Math.max(1, p.lvl - 1); });
+  const all = G.players.every((p) => p.lvl === 1), first = !G.pulled;
+  G.pulled = true; G.justPulled = !first;
+  if (!first && !all) return passScreen();
+  haptic(2);
+  const last = G.players.length - 1;
+  render(`<span class="label">${first ? "La partie s’éternise" : "Plus personne n’est à l’abri"}</span><h1 class="title xl pop">Le Trou noir grossit</h1>
+  <p class="lead">${first ? "À partir de maintenant, il aspire tout le monde d’un cran à la fin de chaque tour." : "Tout le monde est à 1 cran du fond."}</p>
+  ${ladder(-1)}<div class="grow"></div><button class="btn dark big" data-act="pulled">${all ? "Mort subite" : "On continue"}</button>`, CREAM);
+  actions.pulled = () => { if (all) { G.cur = last; suddenDeath(); } else passScreen(); };
+}
 
 // ───────── Événements ─────────
 const EVENTS = {
@@ -1447,7 +1534,7 @@ actions.evt = (arg) => {
 };
 
 function duel(target) {
-  const a = G.cur, q = pick(rand(G.themes || Object.keys(THEMES)), 2, ["qcm"]), names = [G.players[a].name, G.players[target].name], answers = [];
+  const a = G.cur, q = pickEvent(["qcm"], 2), names = [G.players[a].name, G.players[target].name], answers = [];
   const step = (k) => {
     const who = [a, target][k];
     render(`<span class="label">Duel · question secrète</span><h1 class="title">${esc(G.players[who].name)}</h1><p class="lead">Les autres, on ne regarde pas.</p><div class="grow"></div><button class="btn dark big" data-act="duelgo">Je suis prêt·e</button>`, CREAM);
@@ -1467,7 +1554,7 @@ function duel(target) {
 }
 
 function tourDeTable() {
-  const q = pick(rand((G.themes || Object.keys(THEMES)).filter((t) => QUESTIONS.some((x) => x.t === t && x.type === "est"))), rand([1, 2, 3]), ["est"]), n = G.players.length, order = [...Array(n).keys()].map((k) => (G.cur + k) % n), vals = {};
+  const q = pickEvent(["est"]), n = G.players.length, order = [...Array(n).keys()].map((k) => (G.cur + k) % n), vals = {};
   const step = (k) => {
     const idx = order[k], p = G.players[idx];
     render(`<span class="label">Tour de table · en secret</span><h1 class="title">${esc(p.name)}</h1><p class="lead">Les autres, on ne regarde pas.</p><div class="grow"></div><button class="btn dark big" data-act="tdtgo">Je suis prêt·e</button>`, CREAM);
@@ -1490,7 +1577,7 @@ function fall(loser, then) {
   if (reduced()) return then();
   const o = document.createElement("div");
   o.className = "fall"; o.setAttribute("aria-hidden", "true");
-  o.innerHTML = `<div class="hole"></div><div class="victim">${esc(loser.name)}</div>`;
+  o.innerHTML = `<div class="hole"></div><div class="victim">${esc(G.players.filter((p) => p.lvl <= 0).map((p) => p.name).join(" + "))}</div>`;
   document.body.appendChild(o);
   haptic(2);
   setTimeout(() => { then(); setTimeout(() => o.remove(), 60); }, 1700);
@@ -1512,12 +1599,13 @@ function themesOf(p) {
   const b = list[0], w = list[list.length - 1];
   return `<span class="small">Point fort : ${THEMES[b.t].name} (${b.v[0]}/${b.v[1]}) · Point faible : ${THEMES[w.t].name} (${w.v[0]}/${w.v[1]})</span>`;
 }
-function gameOver(loser) {
+function gameOver() {
+  const fallen = G.players.filter((p) => p.lvl <= 0).map((p) => esc(p.name));
   store.set("game", null);
-  savePalmares(loser);
+  savePalmares();
   const top = Math.max(...G.players.map((p) => p.lvl)), ranking = G.players.slice().sort((x, y) => y.lvl - x.lvl);
   const winners = ranking.filter((p) => p.lvl === top).map((p) => esc(p.name));
-  render(`<span class="label light">Fin de la partie</span><h1 class="title light">${esc(loser.name)} est tombé·e dans le Trou noir.</h1>
+  render(`<span class="label light">Fin de la partie</span><h1 class="title light">${fallen.length > 1 ? `${fallen.join(" et ")} sont tombés` : `${fallen[0]} est tombé·e`} dans le Trou noir.</h1>
   <p class="lead light">${winners.join(" et ")} ${winners.length > 1 ? "gagnent" : "gagne"} avec un QI de ${qi(top)} (« ${LEVELS[top]} »).</p>
   ${ranking.map((p, i) => `<div class="card col6"><div class="row between"><span class="answer">${i + 1}. ${esc(p.name)}</span><span class="b">QI ${qi(p.lvl)}</span></div>
     <span class="pill tag">${titleFor(p, p.lvl === top)}</span>
@@ -1553,7 +1641,7 @@ function soloOver(p) {
 
 // ───────── Mort subite ─────────
 function suddenDeath() {
-  const q = pick(rand(G.themes || Object.keys(THEMES)), 2, ["qcm", "vf"]), order = G.players.map((_, i) => (G.cur + i) % G.players.length), res = {};
+  const q = pickEvent(["qcm", "vf"], 2), order = G.players.map((_, i) => (G.cur + i) % G.players.length), res = {};
   haptic(2);
   render(`<span class="label">Tout le monde est à 1 cran du fond</span><h1 class="title xl pop">Mort subite</h1>
   <p class="lead">Même question pour tous, en secret. Qui se trompe tombe dans le Trou noir. Le bouclier ne protège plus.</p>
@@ -1638,8 +1726,14 @@ actions.impreveal = () => {
   <div class="grow"></div><button class="btn dark big" data-act="impstart">Nouvelle manche</button><button class="link" data-act="home">Retour au quiz</button>`, "#B7F0E4");
 };
 
+actions.reload = () => { readNames(); saveSettings(); location.reload(); };
 home();
-if ("serviceWorker" in navigator && location.protocol === "https:" && !location.hostname.endsWith("claudeusercontent.com")) navigator.serviceWorker.register("sw.js").catch(() => {});
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+if ("serviceWorker" in navigator && location.protocol === "https:" && !location.hostname.endsWith("claudeusercontent.com")) {
+  const had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (!had || updateReady) return; updateReady = true; if (document.querySelector(".top")) { readNames(); home(); } });
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((r) => document.addEventListener("visibilitychange", () => { if (!document.hidden) r.update().catch(() => {}); })).catch(() => {});
+}
 </script>
 </body>
 </html>

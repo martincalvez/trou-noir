@@ -14,7 +14,7 @@ const THEMES = {
 const YELLOW = "#FFD84D", CREAM = "#FFF6EC", INK = "#161616";
 const LEVELS = ["Trou noir", "Huître", "Poisson rouge", "Cerveau en veille", "Petit flottement", "Dans la moyenne", "Ça cogite", "Ça cogite fort", "Lumière allumée", "Premier de la classe", "Encyclopédie sur pattes"];
 const MAX = 10;
-const DUREES = { courte: { label: "Courte", start: 5, hint: "≈ 10 min" }, moyenne: { label: "Moyenne", start: 7, hint: "≈ 20 min" }, longue: { label: "Longue", start: 10, hint: "≈ 30 min" } };
+const DUREES = { courte: { label: "Courte", start: 5, pull: 14, hint: "≈ 10 min" }, moyenne: { label: "Moyenne", start: 7, pull: 28, hint: "≈ 20 min" }, longue: { label: "Longue", start: 10, pull: 42, hint: "≈ 30 min" } };
 const MISES = {
   1: { label: "Facile", win: 0, lose: -1, txt: "Juste : rien · Erreur : −1" },
   2: { label: "Moyenne", win: 1, lose: -1, txt: "Juste : +1 · Erreur : −1" },
@@ -60,7 +60,7 @@ let timer = null;
 function render(html, bg = YELLOW) {
   clearTimer();
   setBg(bg);
-  $app.innerHTML = html;
+  $app.innerHTML = html.replace(/>[^<]+/g, (x) => x.replace(/« /g, "«\u00a0").replace(/ ([»?!:;])/g, "\u00a0$1"));
   $app.classList.remove("enter"); void $app.offsetWidth; $app.classList.add("enter");
   window.scrollTo(0, 0);
   requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll("[data-to]").forEach((el) => { el.style.width = el.dataset.to; })));
@@ -109,21 +109,29 @@ function flagSvg(spec) {
 }
 
 // ───────── Questions ─────────
-function pick(theme, d, types) {
-  const order = [d, d === 1 ? 2 : d - 1, d === 3 ? 2 : d + 1, 1, 2, 3];
-  for (let pass = 0; pass < 2; pass++) {
-    for (const dd of order) {
-      const pool = QUESTIONS.filter((q) => (!theme || q.t === theme) && q.d === dd && types.includes(q.type) && !seen.has(q.id));
-      if (pool.length) { const q = rand(pool); seen.add(q.id); saveSeen(); return q; }
-    }
-    QUESTIONS.filter((q) => (!theme || q.t === theme) && types.includes(q.type)).forEach((q) => seen.delete(q.id));
+const allowed = () => (G && G.themes) || Object.keys(THEMES);
+function draw(pool) {
+  let from = pool.filter((q) => !seen.has(q.id));
+  if (!from.length) { // tout a été vu : on ressort les plus anciennes
+    const age = new Map([...seen].map((id, i) => [id, i]));
+    from = pool.slice().sort((a, b) => age.get(a.id) - age.get(b.id)).slice(0, Math.ceil(pool.length / 3));
   }
-  return rand(QUESTIONS);
+  const types = [...new Set(from.map((q) => q.type))], type = rand(types.flatMap((ty) => Array(WEIGHTS[ty]).fill(ty)));
+  const q = rand(from.filter((x) => x.type === type));
+  seen.delete(q.id); seen.add(q.id); saveSeen();
+  return q;
 }
-function pickType(theme) {
-  const avail = Object.keys(WEIGHTS).filter((ty) => QUESTIONS.some((q) => q.t === theme && q.type === ty));
-  const bag = avail.flatMap((ty) => Array(WEIGHTS[ty]).fill(ty));
-  return rand(bag);
+const pickMise = (theme, d) => draw(QUESTIONS.filter((q) => q.t === theme && q.d === d));
+const pickEvent = (types, d) => draw(QUESTIONS.filter((q) => allowed().includes(q.t) && types.includes(q.type) && (!d || q.d === d)));
+// Tous les thèmes passent avant qu’un thème revienne ; ceux qui ont encore du neuf aux trois niveaux passent d’abord
+const stocked = (t) => [1, 2, 3].every((d) => QUESTIONS.some((q) => q.t === t && q.d === d && !seen.has(q.id)));
+function nextTheme() {
+  let bag = (G.bag || []).filter((t) => allowed().includes(t));
+  if (!bag.some(stocked)) { const rest = shuffle(allowed().filter((t) => !bag.includes(t) && t !== G.lastT)); bag = bag.concat(rest); }
+  if (!bag.length) bag = shuffle(allowed());
+  const t = bag.find(stocked) || bag[0];
+  G.bag = bag.filter((x) => x !== t); G.lastT = t;
+  return t;
 }
 function answerHtml(q) {
   if (q.type === "qcm" || q.type === "flag") return esc(q.c[0]);
@@ -187,11 +195,11 @@ function ask(q, opts, done) {
 
 // ───────── Palmarès ─────────
 const keyOf = (name) => name.trim().toLowerCase();
-function savePalmares(loser) {
+function savePalmares() {
   const pal = store.get("palmares", {}), top = Math.max(...G.players.map((p) => p.lvl));
   G.players.forEach((p) => {
     const k = keyOf(p.name), r = pal[k] || { name: p.name, games: 0, wins: 0, falls: 0, best: 0, ok: 0, n: 0 };
-    r.name = p.name; r.games++; if (p.lvl === top) r.wins++; if (p === loser) r.falls++;
+    r.name = p.name; r.games++; if (p.lvl === top) r.wins++; if (p.lvl <= 0) r.falls++;
     r.best = Math.max(r.best, p.st.best); r.ok += p.st.ok; r.n += p.st.n;
     pal[k] = r;
   });
@@ -212,7 +220,7 @@ actions.palreset = () => render(`<h1 class="title">Effacer le palmarès ?</h1><p
 actions.palresetok = () => { store.set("palmares", {}); actions.palmares(); };
 
 // ───────── Accueil ─────────
-let G = null;
+let G = null, updateReady = false;
 const settings = Object.assign({ names: ["Lola", "Martin"], duree: "courte", themes: Object.keys(THEMES), mode: "solo", impNames: null, impHint: true }, store.get("settings", {}));
 settings.themes = settings.themes.filter((t) => THEMES[t]);
 if (settings.themes.length < 2) settings.themes = Object.keys(THEMES);
@@ -231,7 +239,7 @@ const redraw = (key) => (key === "imp" ? impSetup() : home());
 function home() {
   const teams = settings.mode === "equipes", saved = store.get("game", null);
   render(`<div class="col6 top"><span class="label">Le quiz où il ne faut pas tomber</span><h1 class="title">Trou Noir</h1></div>
-  ${saved ? `<button class="btn dark big" data-act="resume">Reprendre la partie<span class="small sub">${saved.players.map((p) => esc(p.name)).join(", ")}</span></button>` : ""}
+  ${updateReady ? `<button class="btn slim" data-act="reload">Nouvelle version prête : recharger</button>` : ""}
   <div class="card col12"><div class="seg two">
     <button class="btn seg-b ${!teams ? "on" : ""}" data-act="mode" data-arg="solo">Chacun pour soi</button>
     <button class="btn seg-b ${teams ? "on" : ""}" data-act="mode" data-arg="equipes">En équipes</button></div>
@@ -245,9 +253,10 @@ function home() {
   <div class="card col12"><span class="label">Durée</span><div class="seg">
     ${Object.entries(DUREES).map(([k, v]) => `<button class="btn seg-b ${settings.duree === k ? "on" : ""}" data-act="duree" data-arg="${k}"><span>${v.label}</span><span class="small">${v.hint}</span></button>`).join("")}
   </div></div>
-  <button class="btn ${saved ? "" : "dark "}big" data-act="start">${saved ? "Nouvelle partie" : "Lancer la partie"}</button>
+  ${saved ? `<button class="btn" data-act="start">Nouvelle partie</button>` : ""}
   <div class="grid2 small-btns"><button class="btn" data-act="solo">Jouer en solo</button><button class="btn" data-act="imp">L’Imposteur</button></div>
-  <div class="row center g10"><button class="link" data-act="palmares">Palmarès</button><button class="link" data-act="rules">Les règles</button></div>`);
+  <div class="row center g10"><button class="link" data-act="palmares">Palmarès</button><button class="link" data-act="rules">Les règles</button></div>
+  <div class="dock">${saved ? `<button class="btn dark big" data-act="resume">Reprendre la partie<span class="small sub">${saved.players.map((p) => esc(p.name)).join(", ")}</span></button>` : `<button class="btn dark big" data-act="start">Lancer la partie</button>`}</div>`);
 }
 const readNames = () => readList("name", settings.names);
 actions.add = (key) => { const l = listOf(key); readList(key, l); l.push(""); redraw(key); const last = document.querySelector(`[data-${key}="${l.length - 1}"]`); last && last.focus(); };
@@ -267,7 +276,7 @@ actions.start = () => {
   settings.names = settings.names.map((n, i) => n || (settings.mode === "equipes" ? `Équipe ${i + 1}` : `Joueur ${i + 1}`));
   saveSettings();
   const start = DUREES[settings.duree].start;
-  G = { mode: settings.mode, themes: settings.themes.slice(), players: settings.names.map((name) => ({ name, lvl: start, shown: start, shield: false, j5050: 1, jpass: 1, st: { th: {}, streak: 0, best: 0, hard: 0, easy: 0, turns: 0, ok: 0, n: 0 } })), cur: 0, turns: 0 };
+  G = { mode: settings.mode, duree: settings.duree, themes: settings.themes.slice(), players: settings.names.map((name) => ({ name, lvl: start, shown: start, shield: false, j5050: 1, jpass: 1, st: { th: {}, streak: 0, best: 0, hard: 0, easy: 0, turns: 0, ok: 0, n: 0 } })), cur: 0, turns: 0 };
   passScreen();
 };
 actions.home = () => home();
@@ -281,6 +290,7 @@ actions.rules = () => {
     <p><b>Jokers :</b> chaque joueur a un 50/50 et un « Passer » par partie.</p>
     <p><b>Les événements</b> tombent au hasard : Vol, Duel, Bouclier, Tour de table.</p>
     <p><b>Fin :</b> dès que quelqu’un touche le fond. Le plus haut gagne.</p>
+    <p><b>Le Trou noir grossit :</b> si la partie dure, il aspire tout le monde d’un cran à chaque tour.</p>
     <p><b>Mort subite :</b> si tout le monde est à 1 cran du fond, même question pour tous. Qui se trompe tombe.</p>
     <p><b>Partie interrompue ?</b> Elle est gardée : rouvre le jeu et touche « Reprendre la partie ».</p>
   </div>
@@ -311,7 +321,7 @@ function passScreen() {
   <button class="link" data-act="quit">Arrêter</button>`);
   render(`<span class="label">${G.mode === "equipes" ? "Au tour de l’équipe" : "Passe le téléphone à"}</span><h1 class="title">${esc(p.name)}</h1>
   <p class="lead">QI ${qi(p.lvl)} · ${LEVELS[p.lvl]}</p>
-  <div class="row g10 wrap">${p.shield ? `<span class="pill">Bouclier actif</span>` : ""}<span class="pill">${jokerLine(p)}</span></div>
+  <div class="row g10 wrap">${p.shield ? `<span class="pill">Bouclier actif</span>` : ""}<span class="pill">${jokerLine(p)}</span>${G.justPulled && G.cur === 0 ? `<span class="pill dark">Aspirés : −1 cran</span>` : ""}</div>
   ${ladder(G.cur)}<div class="grow"></div>
   <button class="btn dark big" data-act="go">C’est moi, on y va</button>
   <button class="link" data-act="quit">Arrêter la partie</button>`);
@@ -326,7 +336,7 @@ actions.go = () => {
 };
 
 function themeScreen(ctx) {
-  const t = rand(G.themes || Object.keys(THEMES)), th = THEMES[t], p = P();
+  const t = nextTheme(), th = THEMES[t], p = P();
   G.turn = { t, ...ctx };
   render(`<div class="row between"><span class="pill dark">À toi, ${esc(p.name)}</span>${p.shield ? `<span class="pill">Bouclier actif</span>` : ""}</div>
   <div class="col6"><span class="label">Le thème</span><h1 class="title">${th.name}</h1></div>
@@ -337,7 +347,7 @@ function themeScreen(ctx) {
 }
 actions.mise = (d) => {
   d = +d; G.turn.d = d;
-  const q = pick(G.turn.t, d, [pickType(G.turn.t)]);
+  const q = pickMise(G.turn.t, d);
   G.turn.q = q;
   ask(q, { who: "À toi, " + P().name, badge: `Mise ${MISES[d].label.toLowerCase()}`, player: P() }, (ok, val) => (ok === "pass" ? passed(q) : resolveTurn(ok, val)));
 };
@@ -388,11 +398,25 @@ function resultScreen(title, q, lines, extra = "") {
 }
 actions.next = () => {
   const down = G.players.find((p) => p.lvl <= 0);
-  if (down) return fall(down, () => (G.solo ? (store.set("game", null), soloOver(down)) : gameOver(down)));
+  if (down) return fall(down, () => (G.solo ? (store.set("game", null), soloOver(down)) : gameOver()));
   if (!G.solo && G.players.length > 1 && G.players.every((p) => p.lvl === 1)) return suddenDeath();
   G.cur = (G.cur + 1) % G.players.length; G.turns++;
+  if (G.duree && G.cur === 0 && G.turns >= DUREES[G.duree].pull) return pull();
   passScreen();
 };
+// Passé un certain nombre de questions, le Trou noir aspire tout le monde d’un cran à chaque tour (sans jamais faire tomber)
+function pull() {
+  G.players.forEach((p) => { p.lvl = Math.max(1, p.lvl - 1); });
+  const all = G.players.every((p) => p.lvl === 1), first = !G.pulled;
+  G.pulled = true; G.justPulled = !first;
+  if (!first && !all) return passScreen();
+  haptic(2);
+  const last = G.players.length - 1;
+  render(`<span class="label">${first ? "La partie s’éternise" : "Plus personne n’est à l’abri"}</span><h1 class="title xl pop">Le Trou noir grossit</h1>
+  <p class="lead">${first ? "À partir de maintenant, il aspire tout le monde d’un cran à la fin de chaque tour." : "Tout le monde est à 1 cran du fond."}</p>
+  ${ladder(-1)}<div class="grow"></div><button class="btn dark big" data-act="pulled">${all ? "Mort subite" : "On continue"}</button>`, CREAM);
+  actions.pulled = () => { if (all) { G.cur = last; suddenDeath(); } else passScreen(); };
+}
 
 // ───────── Événements ─────────
 const EVENTS = {
@@ -421,7 +445,7 @@ actions.evt = (arg) => {
 };
 
 function duel(target) {
-  const a = G.cur, q = pick(rand(G.themes || Object.keys(THEMES)), 2, ["qcm"]), names = [G.players[a].name, G.players[target].name], answers = [];
+  const a = G.cur, q = pickEvent(["qcm"], 2), names = [G.players[a].name, G.players[target].name], answers = [];
   const step = (k) => {
     const who = [a, target][k];
     render(`<span class="label">Duel · question secrète</span><h1 class="title">${esc(G.players[who].name)}</h1><p class="lead">Les autres, on ne regarde pas.</p><div class="grow"></div><button class="btn dark big" data-act="duelgo">Je suis prêt·e</button>`, CREAM);
@@ -441,7 +465,7 @@ function duel(target) {
 }
 
 function tourDeTable() {
-  const q = pick(rand((G.themes || Object.keys(THEMES)).filter((t) => QUESTIONS.some((x) => x.t === t && x.type === "est"))), rand([1, 2, 3]), ["est"]), n = G.players.length, order = [...Array(n).keys()].map((k) => (G.cur + k) % n), vals = {};
+  const q = pickEvent(["est"]), n = G.players.length, order = [...Array(n).keys()].map((k) => (G.cur + k) % n), vals = {};
   const step = (k) => {
     const idx = order[k], p = G.players[idx];
     render(`<span class="label">Tour de table · en secret</span><h1 class="title">${esc(p.name)}</h1><p class="lead">Les autres, on ne regarde pas.</p><div class="grow"></div><button class="btn dark big" data-act="tdtgo">Je suis prêt·e</button>`, CREAM);
@@ -464,7 +488,7 @@ function fall(loser, then) {
   if (reduced()) return then();
   const o = document.createElement("div");
   o.className = "fall"; o.setAttribute("aria-hidden", "true");
-  o.innerHTML = `<div class="hole"></div><div class="victim">${esc(loser.name)}</div>`;
+  o.innerHTML = `<div class="hole"></div><div class="victim">${esc(G.players.filter((p) => p.lvl <= 0).map((p) => p.name).join(" + "))}</div>`;
   document.body.appendChild(o);
   haptic(2);
   setTimeout(() => { then(); setTimeout(() => o.remove(), 60); }, 1700);
@@ -486,12 +510,13 @@ function themesOf(p) {
   const b = list[0], w = list[list.length - 1];
   return `<span class="small">Point fort : ${THEMES[b.t].name} (${b.v[0]}/${b.v[1]}) · Point faible : ${THEMES[w.t].name} (${w.v[0]}/${w.v[1]})</span>`;
 }
-function gameOver(loser) {
+function gameOver() {
+  const fallen = G.players.filter((p) => p.lvl <= 0).map((p) => esc(p.name));
   store.set("game", null);
-  savePalmares(loser);
+  savePalmares();
   const top = Math.max(...G.players.map((p) => p.lvl)), ranking = G.players.slice().sort((x, y) => y.lvl - x.lvl);
   const winners = ranking.filter((p) => p.lvl === top).map((p) => esc(p.name));
-  render(`<span class="label light">Fin de la partie</span><h1 class="title light">${esc(loser.name)} est tombé·e dans le Trou noir.</h1>
+  render(`<span class="label light">Fin de la partie</span><h1 class="title light">${fallen.length > 1 ? `${fallen.join(" et ")} sont tombés` : `${fallen[0]} est tombé·e`} dans le Trou noir.</h1>
   <p class="lead light">${winners.join(" et ")} ${winners.length > 1 ? "gagnent" : "gagne"} avec un QI de ${qi(top)} (« ${LEVELS[top]} »).</p>
   ${ranking.map((p, i) => `<div class="card col6"><div class="row between"><span class="answer">${i + 1}. ${esc(p.name)}</span><span class="b">QI ${qi(p.lvl)}</span></div>
     <span class="pill tag">${titleFor(p, p.lvl === top)}</span>
@@ -527,7 +552,7 @@ function soloOver(p) {
 
 // ───────── Mort subite ─────────
 function suddenDeath() {
-  const q = pick(rand(G.themes || Object.keys(THEMES)), 2, ["qcm", "vf"]), order = G.players.map((_, i) => (G.cur + i) % G.players.length), res = {};
+  const q = pickEvent(["qcm", "vf"], 2), order = G.players.map((_, i) => (G.cur + i) % G.players.length), res = {};
   haptic(2);
   render(`<span class="label">Tout le monde est à 1 cran du fond</span><h1 class="title xl pop">Mort subite</h1>
   <p class="lead">Même question pour tous, en secret. Qui se trompe tombe dans le Trou noir. Le bouclier ne protège plus.</p>
@@ -612,5 +637,11 @@ actions.impreveal = () => {
   <div class="grow"></div><button class="btn dark big" data-act="impstart">Nouvelle manche</button><button class="link" data-act="home">Retour au quiz</button>`, "#B7F0E4");
 };
 
+actions.reload = () => { readNames(); saveSettings(); location.reload(); };
 home();
-if ("serviceWorker" in navigator && location.protocol === "https:" && !location.hostname.endsWith("claudeusercontent.com")) navigator.serviceWorker.register("sw.js").catch(() => {});
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+if ("serviceWorker" in navigator && location.protocol === "https:" && !location.hostname.endsWith("claudeusercontent.com")) {
+  const had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (!had || updateReady) return; updateReady = true; if (document.querySelector(".top")) { readNames(); home(); } });
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((r) => document.addEventListener("visibilitychange", () => { if (!document.hidden) r.update().catch(() => {}); })).catch(() => {});
+}

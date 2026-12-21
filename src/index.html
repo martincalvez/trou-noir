@@ -114,6 +114,8 @@ button { font: inherit; }
 .secret { align-items: center; text-align: center; padding: var(--s7) var(--s4); }
 .word { font-size: 40px; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; overflow-wrap: anywhere; }
 .small-btns .btn { min-height: 56px; font-size: 17px; }
+.dock { position: sticky; bottom: 0; z-index: 2; margin: 0 calc(var(--pad-screen) * -1) calc((env(safe-area-inset-bottom) + var(--s6)) * -1); padding: var(--s3) var(--pad-screen) calc(env(safe-area-inset-bottom) + var(--s4)); background: #FFD84D; border-top: 2.5px solid var(--ink); }
+.dock .btn { width: 100%; }
 .shake { animation: shake .4s; }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-10px); } 40% { transform: translateX(9px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
 @media (prefers-reduced-motion: reduce) { .shake, .enter > *, .pop, .btn.ok { animation: none !important; } .btn, body, .bar > i.lv { transition: none; } }
