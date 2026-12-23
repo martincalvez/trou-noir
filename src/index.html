@@ -116,6 +116,17 @@ button { font: inherit; }
 .small-btns .btn { min-height: 56px; font-size: 17px; }
 .dock { position: sticky; bottom: 0; z-index: 2; margin: 0 calc(var(--pad-screen) * -1) calc((env(safe-area-inset-bottom) + var(--s6)) * -1); padding: var(--s3) var(--pad-screen) calc(env(safe-area-inset-bottom) + var(--s4)); background: #FFD84D; border-top: 2.5px solid var(--ink); }
 .dock .btn { width: 100%; }
+.dock.mint { background: #B7F0E4; }
+.nw { white-space: nowrap; }
+.col2 { display: flex; flex-direction: column; gap: var(--s1); }
+.step .cnt { width: 24px; text-align: center; }
+.btn:disabled.sq, .btn:disabled.opt, .btn:disabled.big { opacity: .4; }
+.btn.opt { flex-direction: column; align-items: flex-start; text-align: left; font-size: 17px; }
+.btn.opt.on { background: var(--ink); color: #fff; }
+.names .btn { min-height: 64px; overflow-wrap: anywhere; }
+.ell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pt { min-width: 40px; text-align: right; }
+.role-civil { background: #fff; } .role-imp { background: #FF6B6B; } .role-white { background: var(--ink); color: #fff; }
 .shake { animation: shake .4s; }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-10px); } 40% { transform: translateX(9px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
 @media (prefers-reduced-motion: reduce) { .shake, .enter > *, .pop, .btn.ok { animation: none !important; } .btn, body, .bar > i.lv { transition: none; } }

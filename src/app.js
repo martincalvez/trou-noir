@@ -584,70 +584,7 @@ function suddenDeath() {
   actions.sdgo = () => step(0);
 }
 
-// ───────── L’Imposteur ─────────
-const MOTS = {
-  "Noël": ["Sapin", "Bûche", "Guirlande", "Renne", "Cheminée", "Chaussette", "Marché de Noël", "Vin chaud", "Pain d’épices", "Traîneau", "Réveillon", "Calendrier de l’Avent"],
-  "Voyage": ["Valise", "Aéroport", "Passeport", "Avion", "Hôtel", "Carte postale", "Souvenir", "Train de nuit", "Musée", "Château", "Plan de métro", "Douane"],
-  "Maison": ["Canapé", "Frigo", "Lave-linge", "Aspirateur", "Oreiller", "Douche", "Balcon", "Télécommande", "Grille-pain", "Escalier"],
-  "Animaux": ["Girafe", "Pingouin", "Kangourou", "Hérisson", "Dauphin", "Chameau", "Koala", "Perroquet", "Ours polaire", "Écureuil", "Flamant rose", "Pieuvre"],
-  "À table": ["Raclette", "Croissant", "Sushi", "Pizza", "Crêpe", "Fondue", "Kebab", "Macaron", "Frites", "Pierogi", "Choucroute", "Glace"],
-  "Métiers": ["Pompier", "Boulanger", "Dentiste", "Astronaute", "Facteur", "Pilote", "Coiffeur", "Magicien", "Jardinier", "Journaliste"],
-  "Lieux": ["Plage", "Piscine", "Cinéma", "Bibliothèque", "Camping", "Boîte de nuit", "Stade", "Montagne", "Supermarché", "Zoo", "Fête foraine"],
-  "Objets": ["Parapluie", "Lunettes de soleil", "Brosse à dents", "Trottinette", "Appareil photo", "Montre", "Bougie", "Clé", "Casque audio", "Miroir"],
-  "Sport": ["Ski", "Surf", "Tennis", "Bowling", "Escalade", "Plongée", "Patin à glace", "Pétanque", "Karaté", "Équitation"],
-};
-let I = null;
-function impSetup() {
-  if (!settings.impNames) settings.impNames = settings.mode === "solo" && settings.names.length >= 3 ? settings.names.slice() : [...settings.names.slice(0, 2), ""];
-  const n = settings.impNames.length;
-  render(`<div class="row between"><span class="label">Autre jeu</span><button class="btn slim" data-act="home">Retour</button></div>
-  <div class="col6"><h1 class="title">L’Imposteur</h1><p class="lead">Tout le monde reçoit le même mot, sauf l’imposteur. Chacun dit un mot à son tour, puis on vote pour le démasquer.</p></div>
-  <div class="card col12"><span class="label">Joueurs (3 minimum)</span>${namesEditor(settings.impNames, "imp", false)}</div>
-  <div class="card col12"><span class="label">Indice pour l’imposteur</span><div class="seg two">
-    <button class="btn seg-b ${settings.impHint ? "on" : ""}" data-act="imphint" data-arg="1">Il voit la catégorie</button>
-    <button class="btn seg-b ${!settings.impHint ? "on" : ""}" data-act="imphint" data-arg="0">Aucun indice</button></div></div>
-  <div class="grow"></div>
-  <button class="btn dark big" data-act="impstart" ${n < 3 ? "disabled" : ""}>${n < 3 ? "Ajoute un 3ᵉ joueur" : "Distribuer les mots"}</button>`, "#B7F0E4");
-}
-actions.imp = () => { readNames(); saveSettings(); impSetup(); };
-actions.imphint = (v) => { readList("imp", settings.impNames); settings.impHint = v === "1"; saveSettings(); impSetup(); };
-actions.impstart = () => {
-  readList("imp", settings.impNames);
-  settings.impNames = settings.impNames.map((n, i) => n || `Joueur ${i + 1}`);
-  saveSettings();
-  const names = settings.impNames, cat = rand(Object.keys(MOTS)), word = rand(MOTS[cat]);
-  I = { names, cat, word, imp: Math.floor(Math.random() * names.length), first: Math.floor(Math.random() * names.length), k: 0 };
-  impPass();
-};
-function impPass() {
-  const name = I.names[I.k];
-  render(`<span class="label">Distribution ${I.k + 1}/${I.names.length}</span><h1 class="title">Passe le téléphone à ${esc(name)}</h1>
-  <p class="lead">Les autres, on ne regarde pas.</p><div class="grow"></div>
-  <button class="btn dark big" data-act="impsee">Je suis ${esc(name)}, voir mon mot</button>`, "#B7F0E4");
-}
-actions.impsee = () => {
-  const isImp = I.k === I.imp;
-  haptic(1);
-  render(`<span class="label">${esc(I.names[I.k])}, ton mot</span>
-  <div class="card col10 secret pop">${isImp ? `<span class="label">Tu es</span><span class="word">l’imposteur</span>${settings.impHint ? `<span class="lead">Catégorie : ${I.cat}</span>` : `<span class="lead">Aucun indice. Écoute bien les autres.</span>`}` : `<span class="label">${I.cat}</span><span class="word">${esc(I.word)}</span>`}</div>
-  <p class="small">${isImp ? "Fais comme si tu savais. Personne ne doit le deviner." : "Retiens-le. Attention à ne pas être trop clair : l’imposteur écoute."}</p>
-  <div class="grow"></div><button class="btn dark big" data-act="impnext">J’ai vu, cacher</button>`, "#B7F0E4");
-};
-actions.impnext = () => { I.k++; if (I.k < I.names.length) impPass(); else impTalk(); };
-function impTalk() {
-  render(`<span class="label">À vous de jouer</span><h1 class="title">${esc(I.names[I.first])} commence</h1>
-  <div class="card col10 rules"><p>Chacun dit <b>un seul mot</b> en lien avec le sien, à tour de rôle, dans le sens des aiguilles d’une montre.</p>
-  <p>Faites deux tours, puis votez tous en même temps en pointant quelqu’un du doigt.</p>
-  <p>Si l’imposteur est démasqué, il a une dernière chance : deviner le mot pour gagner quand même.</p></div>
-  <div class="grow"></div><button class="btn dark big" data-act="impreveal">On a voté, révéler</button>`, "#B7F0E4");
-}
-actions.impreveal = () => {
-  haptic(2);
-  render(`<span class="label">Révélation</span><h1 class="title pop">${esc(I.names[I.imp])} était l’imposteur</h1>
-  <div class="card col10"><span class="label">Le mot était</span><span class="word">${esc(I.word)}</span><span class="small">Catégorie : ${I.cat}</span></div>
-  <div class="grow"></div><button class="btn dark big" data-act="impstart">Nouvelle manche</button><button class="link" data-act="home">Retour au quiz</button>`, "#B7F0E4");
-};
-
+/*IMPOSTEUR*/
 actions.reload = () => { readNames(); saveSettings(); location.reload(); };
 home();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});

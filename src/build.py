@@ -1,7 +1,7 @@
 import base64, json, os, zipfile
 from PIL import Image, ImageDraw
 S='src'; D='dist'
-q=open(f'{S}/questions.js').read(); a=open(f'{S}/app.js').read(); t=open(f'{S}/index.html').read()
+q=open(f'{S}/questions.js').read(); a=open(f'{S}/app.js').read().replace('/*IMPOSTEUR*/',open(f'{S}/imposteur.js').read()); t=open(f'{S}/index.html').read()
 LAT='U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'
 EXT='U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'
 def fonts(inline):
@@ -25,7 +25,7 @@ def icon(n):
 for n in (180,192,512): icon(n).save(f'{D}/icon-{n}.png')
 json.dump({"name":"Trou Noir","short_name":"Trou Noir","start_url":"./","scope":"./","display":"standalone","background_color":"#FFD84D","theme_color":"#FFD84D","lang":"fr",
  "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]},open(f'{D}/manifest.webmanifest','w'),ensure_ascii=False,indent=1)
-V='trou-noir-v7'
+V='trou-noir-v8'
 files=['./','./index.html','./manifest.webmanifest','./fonts/bricolage-latin.woff2','./fonts/bricolage-latin-ext.woff2','./icon-180.png','./icon-192.png','./icon-512.png']
 open(f'{D}/sw.js','w').write(f"""const C="{V}";const F={json.dumps(files)};
 self.addEventListener("install",e=>{{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{{cache:"reload"}})))));self.skipWaiting();}});
